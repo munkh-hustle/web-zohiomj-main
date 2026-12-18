@@ -1,0 +1,127 @@
+/* =====================================================
+   responsive.css — ДАВТАН ХЭРЭГЛЭХ responsive давхарга
+   Энэ файлд зөвхөн байрлал (layout) ба media query байна.
+   Өөр хуудсанд <link>-ээр холбоод .container, .row, .cols-2,
+   .split, .nav-container зэрэг классуудыг ашиглахад хангалттай.
+
+   Breakpoint-ууд (desktop-first):
+     ≥ 1000px     : агуулгын max-width 960px, төвд
+     800 – 999px  : max-width 800px
+     721 – 799px  : max-width 720px
+     ≤ 720px      : бүтэн өргөн, баганууд 1 болно
+   ===================================================== */
+
+:root { --gap: 24px; --side: 24px; }
+
+/* ---------- 1. Уян зураг ---------- */
+img, svg, video { max-width: 100%; height: auto; display: block; }
+
+/* ---------- 2. Агуулгын контейнер ---------- */
+/* width:100% + max-width + margin auto => дэлгэцээс халихгүй, төвд байрлана.
+   box-sizing:border-box тул padding нь max-width-д багтана. */
+.container {
+    width: 100%;
+    max-width: 960px;
+    margin-inline: auto;
+    padding-inline: var(--side);
+}
+
+/* ---------- 3. Flexbox тор ---------- */
+.row { display: flex; flex-wrap: wrap; gap: var(--gap); }
+.row > * { min-width: 0; }                 /* урт үг flex элементийг түлхэж халихаас сэргийлнэ */
+
+/* 2 багана: нэг мөрөнд 2, сондгой сүүлийн карт бүтэн мөр эзэлнэ (flex-grow:1) */
+.cols-2 > * { flex: 1 1 calc(50% - var(--gap) / 2); }
+/* 3 багана (статистик) */
+.cols-3 > * { flex: 1 1 calc(33.333% - var(--gap) * 2 / 3); }
+
+/* Hero: зүүн талд текст, баруун талд зураг */
+.split { display: flex; align-items: center; gap: 40px; }
+.split > .split-text { flex: 1 1 55%; min-width: 0; }
+.split > .split-media { flex: 1 1 40%; min-width: 0; }
+
+.stack-gap > * + * { margin-top: var(--gap); }
+
+/* ---------- 4. Navbar ---------- */
+.nav-container {
+    width: 100%; max-width: 1240px; margin-inline: auto;
+    padding: 12px var(--side);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 16px;
+}
+.nav-menu { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+
+/* CTA хайрцаг */
+.cta-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.cta-box .cta-text { flex: 1 1 320px; min-width: 0; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* =====================================================
+   Media query: том дэлгэцээс жижиг рүү
+   ===================================================== */
+
+/* ---- ≤ 1000px: цэс 2 дахь мөрөнд шилжиж, төвлөрнө ---- */
+@media (max-width: 1000px) {
+    .nav-menu { flex-basis: 100%; justify-content: center; }
+}
+
+/* ---- 800 – 999px: max-width 800px ---- */
+@media (min-width: 800px) and (max-width: 999px) {
+    .container { max-width: 800px; }
+    .hero-title h1 { font-size: 2.2rem; }
+}
+
+/* ---- 721 – 799px: max-width 720px ---- */
+@media (min-width: 721px) and (max-width: 799px) {
+    :root { --gap: 20px; }
+    .container { max-width: 720px; }
+    .hero-title h1 { font-size: 2rem; }
+    .split { gap: 28px; }
+    .section-title { font-size: 1.9rem; }
+}
+
+/* ---- ≤ 720px: бүтэн өргөн, нэг багана ---- */
+@media (max-width: 720px) {
+    :root { --gap: 16px; --side: 16px; }
+
+    .container { max-width: 100%; }
+
+    /* баганууд нэг болно */
+    .cols-2 > * { flex-basis: 100%; }
+    /* статистик 3 хэвээр боловч жижиг */
+    .cols-3 > * { flex-basis: calc(33.333% - var(--gap) * 2 / 3); }
+    .cols-3 .stat { padding: 14px 8px; }
+    .cols-3 .stat b { font-size: 1.5rem; }
+    .cols-3 .stat span { font-size: .75rem; }
+
+    /* hero: босоо дараалал */
+    .split { flex-direction: column; align-items: stretch; gap: 24px; }
+    .split > .split-text,
+    .split > .split-media { flex-basis: auto; }
+    .split-media img { max-width: min(420px, 100%); margin-inline: auto; }
+
+    .hero-title { gap: 12px; }
+    .hero-title h1 { flex: 1; min-width: 0; font-size: 1.6rem; }
+    .page-hero { padding: 24px 0 40px; }
+    .section { padding: 40px 0; }
+    .section-title { font-size: 1.6rem; }
+
+    /* цэс: нэг мөрөнд гүйлгэгддэг тууз, sticky биш (дэлгэц хэмнэнэ) */
+    .navbar { position: static; }
+    .nav-menu { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+    .nav-link { padding: 10px 12px; }          /* хуруугаар дарахад тохиромжтой */
+
+    /* товчнууд бүтэн өргөн, 44px өндөр */
+    .btn { min-height: 44px; }
+    .program-card .btn, .cta-actions .btn { width: 100%; }
+    .cta-actions { flex-basis: 100%; }
+    .cta-box { padding: 24px 18px; }
+    .program-card { padding: 22px 18px; }
+}
+
+/* ---- ≤ 400px: хамгийн жижиг утас (360px) ---- */
+@media (max-width: 400px) {
+    .hero-title .category-icon { width: 44px; height: 44px; font-size: 1.5rem; }
+    .hero-title h1 { font-size: 1.4rem; }
+    .logo-text .brand { font-size: 1.2rem; }
+}

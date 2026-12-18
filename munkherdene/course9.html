@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ХАБЭА | UPDATE Мэргэжил сургалтын төв</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cyan: #00c8ff;
+            --bg-dark: #0a0f1f;
+            --bg-card: #10172b;
+            --border-dim: #1e2c48;
+            --text-soft: #b0c4de;
+            --text-muted: #9aaec9;
+        }
+
+        body {
+            background: var(--bg-dark);
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+            color: #eef4ff;
+            line-height: 1.55;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul,
+        ol {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        @media (min-width: 721px) {
+            .container {
+                width: 720px;
+            }
+        }
+
+        @media (min-width: 800px) {
+            .container {
+                width: 800px;
+            }
+        }
+
+        @media (min-width: 1000px) {
+            .container {
+                width: 960px;
+            }
+        }
+
+        /* Navbar – matches index design */
+        .navbar {
+            background: rgba(10, 15, 31, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 200, 255, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-flex {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 6px 16px;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            position: relative;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-symbol {
+            font-size: 1.8rem;
+            color: var(--cyan);
+            filter: drop-shadow(0 0 6px rgba(0, 200, 255, 0.5));
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-text .brand {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-text .brand span {
+            color: var(--cyan);
+        }
+
+        .logo-text .sub {
+            font-size: 0.55rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px 6px;
+        }
+
+        .nav-links a {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #cdddf5;
+            padding: 7px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: 0.15s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--cyan);
+            background: rgba(0, 200, 255, 0.12);
+        }
+
+        .nav-toggle {
+            display: none;
+        }
+
+        .nav-burger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: var(--cyan);
+            padding: 4px 8px;
+            margin-left: auto;
+        }
+
+        @media (max-width: 1199px) {
+            .nav-burger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                background: #0a0f1f;
+                border-bottom: 1px solid #1e2c48;
+                padding: 6px 16px 12px;
+            }
+
+            .nav-links a {
+                padding: 10px 0;
+                font-size: 0.8rem;
+                border-radius: 0;
+                border-bottom: 1px solid #1a2338;
+            }
+
+            .nav-links a:hover,
+            .nav-links a.active {
+                background: none;
+            }
+
+            .nav-toggle:checked~.nav-links {
+                display: flex;
+            }
+        }
+
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            margin-bottom: 16px;
+        }
+
+        .breadcrumb a {
+            color: var(--cyan);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .section {
+            padding: 52px 0;
+        }
+
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 28px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(95deg, #0037ff, #1a6aff);
+            color: #fff;
+            font-weight: 600;
+            padding: 13px 30px;
+            border-radius: 36px;
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            box-shadow: 0 8px 18px rgba(0, 55, 255, 0.35);
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: linear-gradient(95deg, #1a6aff, #0037ff);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 55, 255, 0.45);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            border-radius: 22px;
+            padding: 28px 26px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--cyan);
+        }
+
+        footer {
+            background: #060a14;
+            border-top: 1px solid #1a2340;
+            padding: 28px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #7b93b5;
+        }
+
+        footer strong {
+            display: block;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .footer-phones {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+            margin: 8px 0;
+        }
+
+        .footer-phones a {
+            color: var(--cyan);
+            font-weight: 600;
+        }
+
+        /* Hero – matches index design */
+        .hse-hero {
+            padding: 70px 0 60px;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(0, 55, 255, 0.25), transparent 60%),
+                radial-gradient(circle at 10% 80%, rgba(0, 200, 255, 0.12), transparent 50%),
+                linear-gradient(145deg, #0a0f1f 0%, #0d1428 100%);
+            border-bottom: 1px solid #1e2c48;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 200, 255, 0.12);
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            color: var(--cyan);
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            margin-bottom: 18px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hse-hero h1 {
+            font-size: clamp(2.2rem, 6vw, 3.2rem);
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hse-hero h1 .highlight {
+            background: linear-gradient(90deg, var(--cyan), #1a6aff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hse-hero p {
+            font-size: 1.05rem;
+            color: #b8cbe5;
+            max-width: 620px;
+            margin-bottom: 28px;
+        }
+
+        /* Audience cards – who is this for */
+        .aud-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 721px) {
+            .aud-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .aud-card {
+            position: relative;
+            padding: 30px 24px;
+            overflow: hidden;
+        }
+
+        .aud-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cyan), #0037ff);
+        }
+
+        .aud-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--cyan);
+            background: rgba(0, 200, 255, 0.08);
+            border: 1px solid rgba(0, 200, 255, 0.25);
+            margin-bottom: 16px;
+        }
+
+        .aud-card h3 {
+            font-size: 1.15rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .aud-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .aud-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--cyan);
+            border: 1px solid rgba(0, 200, 255, 0.35);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        /* Hazard icon grid */
+        .hazard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        @media (min-width: 721px) {
+            .hazard-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .hazard-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            border-radius: 18px;
+            padding: 24px 16px;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .hazard-item:hover {
+            border-color: var(--cyan);
+            transform: translateY(-4px);
+        }
+
+        .hazard-item i {
+            font-size: 1.6rem;
+            color: var(--cyan);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .hazard-item span {
+            font-size: 0.88rem;
+            color: #c4d4ec;
+            font-weight: 600;
+        }
+
+        /* Compliance checklist */
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 721px) {
+            .compliance-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .compliance-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            border-radius: 16px;
+            padding: 20px 22px;
+            transition: 0.2s;
+        }
+
+        .compliance-item:hover {
+            border-color: var(--cyan);
+        }
+
+        .compliance-item .check {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(0, 200, 255, 0.1);
+            border: 1px solid rgba(0, 200, 255, 0.35);
+            color: var(--cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .compliance-item h4 {
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .compliance-item p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .hse-cta {
+            background:
+                radial-gradient(circle at 80% 20%, rgba(0, 55, 255, 0.35), transparent 60%),
+                radial-gradient(circle at 10% 80%, rgba(0, 200, 255, 0.15), transparent 50%),
+                linear-gradient(120deg, #0b1222, #0d1428);
+            border-top: 1px solid #1e2c48;
+            border-bottom: 1px solid #1e2c48;
+            padding: 48px 0;
+            text-align: center;
+        }
+
+        .hse-cta h2 {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .hse-cta p {
+            color: var(--text-muted);
+            margin-bottom: 22px;
+        }
+
+        @media (max-width: 720px) {
+            .logo-text .brand {
+                font-size: 1.1rem;
+            }
+
+            .hse-hero h1 {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-flex">
+            <a href="../index.html" class="logo-area">
+                <i class="fas fa-cube logo-symbol"></i>
+                <div class="logo-text">
+                    <span class="brand">UPDATE<span>.</span></span>
+                    <span class="sub">Мэргэжил сургалтын төв</span>
+                </div>
+            </a>
+
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-burger" aria-label="Цэс нээх"><i class="fas fa-bars"></i></label>
+
+            <nav class="nav-links">
+                <a href="../index.html">НҮҮР</a>
+                <a href="../index.html#about">БИДНИЙ ТУХАЙ</a>
+                <a href="../index.html#principles">ЗАРЧИМ</a>
+                <a href="../index.html#courses" class="active">СУРГАЛТУУД</a>
+                <a href="../index.html#travel">АЯЛАЛ</a>
+                <a href="../index.html#certificate">СЕРТИФИКАТ</a>
+                <a href="../index.html#partners">ТҮНШЛЭГЧИД</a>
+                <a href="../index.html#csr">НИЙГМИЙН ХАРИУЦЛАГА</a>
+                <a href="../index.html#dorm">ДОТУУР БАЙР</a>
+                <a href="../index.html#location">БАЙРШИЛ</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hse-hero">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Нүүр</a> / <a href="sub3.html">Техник, үйлдвэрлэл</a> / ХАБЭА
+            </div>
+            <span class="hero-badge"><i class="fas fa-shield-alt" style="margin-right: 6px;"></i> ТЕХНИК, ҮЙЛДВЭРЛЭЛ</span>
+            <h1>ХАБЭА</h1>
+            <p>Асуудал хариуцсан ажилтан, нийт ажилчдын сургалт, ажил олгогч эздийн сургалт. Хөдөлмөрийн аюулгүй байдал, эрүүл ахуйн шаардлагыг сурна.</p>
+            <a href="tel:+97677005589" class="btn">Бүртгүүлэх</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Хэнд зориулагдсан вэ?</h2>
+
+            <div class="aud-grid">
+                <article class="card aud-card">
+                    <div class="aud-icon"><i class="fas fa-user-tie"></i></div>
+                    <h3>Асуудал хариуцсан ажилтан</h3>
+                    <p>Байгууллагын ХАБЭА-н бүртгэл, тайлан, эрсдэлийн үнэлгээг хариуцах мэргэжилтэн.</p>
+                    <span class="aud-tag">Мэргэжлийн</span>
+                </article>
+
+                <article class="card aud-card">
+                    <div class="aud-icon"><i class="fas fa-helmet-safety"></i></div>
+                    <h3>Нийт ажилчид</h3>
+                    <p>Ажлын байрны аюулгүй байдлын дүрэм, хамгаалах хэрэгслийн хэрэглээг сурна.</p>
+                    <span class="aud-tag">Анхан шат</span>
+                </article>
+
+                <article class="card aud-card">
+                    <div class="aud-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>Ажил олгогч эзэд</h3>
+                    <p>ХАБЭА-н хууль эрхзүйн шаардлага, хариуцлага, дотоод бодлогыг хэрэгжүүлэх.</p>
+                    <span class="aud-tag">Удирдлага</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <h2 class="section-title">Хамрах эрсдэлийн төрлүүд</h2>
+
+            <div class="hazard-grid">
+                <div class="hazard-item">
+                    <i class="fas fa-bolt"></i>
+                    <span>Цахилгааны аюул</span>
+                </div>
+                <div class="hazard-item">
+                    <i class="fas fa-fire"></i>
+                    <span>Галын аюулгүй байдал</span>
+                </div>
+                <div class="hazard-item">
+                    <i class="fas fa-lungs"></i>
+                    <span>Химийн бодис</span>
+                </div>
+                <div class="hazard-item">
+                    <i class="fas fa-person-falling"></i>
+                    <span>Уналт, бэртэл</span>
+                </div>
+                <div class="hazard-item">
+                    <i class="fas fa-volume-high"></i>
+                    <span>Дуу чимээ</span>
+                </div>
+                <div class="hazard-item">
+                    <i class="fas fa-temperature-high"></i>
+                    <span>Дулааны нөлөө</span>
+                </div>
+                <div class="hazard-item">
+                    <i class="fas fa-hand"></i>
+                    <span>Механик гэмтэл</span>
+                </div>
+                <div class="hazard-item">
+                    <i class="fas fa-eye"></i>
+                    <span>Харааны ачаалал</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <h2 class="section-title">Сургалтад хамрагдах шаардлага</h2>
+
+            <div class="compliance-grid">
+                <div class="compliance-item">
+                    <div class="check"><i class="fas fa-check"></i></div>
+                    <div>
+                        <h4>Хөдөлмөрийн гэрээтэй ажилтан</h4>
+                        <p>Ажил олгогчтой хөдөлмөрийн гэрээ байгуулсан байх.</p>
+                    </div>
+                </div>
+                <div class="compliance-item">
+                    <div class="check"><i class="fas fa-check"></i></div>
+                    <div>
+                        <h4>Анхны үзлэг</h4>
+                        <p>Эрүүл мэндийн урьдчилсан үзлэгт хамрагдсан байх.</p>
+                    </div>
+                </div>
+                <div class="compliance-item">
+                    <div class="check"><i class="fas fa-check"></i></div>
+                    <div>
+                        <h4>Ажлын байрны мэдээлэл</h4>
+                        <p>Ажлын байрны эрсдэлийн үнэлгээтэй танилцсан байх.</p>
+                    </div>
+                </div>
+                <div class="compliance-item">
+                    <div class="check"><i class="fas fa-check"></i></div>
+                    <div>
+                        <h4>Давтан сургалт</h4>
+                        <p>2 жил тутамд давтан сургалтад хамрагдах шаардлагатай.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hse-cta">
+        <div class="container">
+            <h2>Аюулгүй ажлын байр — эрүүл ирээдүй</h2>
+            <p>ХАБЭА-н сургалтад бүртгүүлж, байгууллагынхаа аюулгүй байдлыг хангаарай.</p>
+            <a href="tel:+97677005589" class="btn"><i class="fas fa-phone"></i> +976 77 005589</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <strong>UPDATE МЭРГЭЖИЛ СУРГАЛТЫН ТӨВ</strong>
+            <div class="footer-phones">
+                <a href="tel:+97677005589">Салбар 1: +976 77 005589</a>
+                <a href="tel:+97677755589">Салбар 2: +976 77 755589</a>
+            </div>
+            <p>© 2026 UPDATE Мэргэжил сургалтын төв. Бүх эрх хуулиар хамгаалагдсан.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

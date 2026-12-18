@@ -1,0 +1,154 @@
+/* =====================================================
+   style.css — сайтын нийтлэг загвар (өнгө, товч, карт, footer)
+   Үндсэн хуудастай (index.html) ижил өнгө, фонтыг ашиглана.
+   ===================================================== */
+
+:root {
+    --blue-deep: #0037ff;
+    --blue-bright: #1a6aff;
+    --cyan: #00c8ff;
+    --cyan-light: #7ee0ff;
+    --dark-bg: #0a0f1f;
+    --dark-card: #10172b;
+    --text-light: #eef4ff;
+    --text-muted: #9aaec9;
+    --line: #1e2c48;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+body { background: var(--dark-bg); color: var(--text-light); line-height: 1.5; }
+
+a { color: inherit; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+    background: rgba(10, 15, 31, .92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 200, 255, .15);
+    position: sticky; top: 0; z-index: 1000;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-symbol { font-size: 1.8rem; color: var(--cyan); filter: drop-shadow(0 0 6px rgba(0, 200, 255, .5)); }
+.logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+.logo-text .brand { font-size: 1.35rem; font-weight: 800; color: #fff; letter-spacing: -.02em; }
+.logo-text .brand span { color: var(--cyan); }
+.logo-text .sub { font-size: .55rem; font-weight: 600; letter-spacing: .18em; color: var(--text-muted); text-transform: uppercase; }
+
+.nav-link {
+    color: #cdddf5; text-decoration: none; font-size: .76rem; font-weight: 600;
+    padding: 6px 10px; border-radius: 30px; white-space: nowrap; letter-spacing: .02em;
+    transition: background .2s, color .2s;
+}
+.nav-link:hover { color: #fff; background: rgba(0, 200, 255, .1); }
+.nav-link.active { color: var(--cyan); background: rgba(0, 200, 255, .08); }
+
+/* ---------- Товчнууд ---------- */
+.btn {
+    padding: 12px 28px; border-radius: 40px; font-weight: 600; font-size: .9rem;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    text-decoration: none; cursor: pointer; border: none; letter-spacing: .01em;
+    transition: transform .25s, box-shadow .25s, background .25s;
+}
+.btn-primary {
+    background: linear-gradient(95deg, var(--blue-deep), var(--blue-bright)); color: #fff;
+    box-shadow: 0 8px 18px rgba(0, 55, 255, .35); border: 1px solid rgba(0, 200, 255, .3);
+}
+.btn-primary:hover { background: linear-gradient(95deg, var(--blue-bright), var(--blue-deep)); transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0, 55, 255, .45); }
+.btn-outline { background: transparent; border: 1.5px solid var(--cyan); color: var(--cyan); }
+.btn-outline:hover { background: rgba(0, 200, 255, .1); color: var(--cyan-light); border-color: var(--cyan-light); }
+.btn-sm { padding: 8px 18px; font-size: .78rem; }
+
+/* ---------- Section ---------- */
+.section { padding: 56px 0; }
+.bg-alt { background: #0b1222; }
+
+.section-title { font-size: 2.1rem; font-weight: 700; letter-spacing: -.02em; text-align: center; color: #fff; margin-bottom: .75rem; }
+.section-title::after {
+    content: ''; display: block; width: 70px; height: 4px; margin: 14px auto 0; border-radius: 4px;
+    background: linear-gradient(90deg, var(--cyan), var(--blue-deep));
+}
+.section-subtitle { text-align: center; max-width: 640px; margin: .75rem auto 2.25rem; color: var(--text-muted); font-size: 1.05rem; }
+
+/* ---------- Hero ---------- */
+.page-hero {
+    background: radial-gradient(circle at 80% 20%, rgba(0, 55, 255, .25), transparent 60%),
+                radial-gradient(circle at 10% 80%, rgba(0, 200, 255, .12), transparent 50%),
+                linear-gradient(145deg, #0a0f1f 0%, #0d1428 100%);
+    padding: 40px 0 56px;
+}
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .82rem; color: var(--text-muted); margin-bottom: 28px; }
+.breadcrumb a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+.breadcrumb a:hover { text-decoration: underline; }
+
+.badge {
+    display: inline-block; background: rgba(0, 200, 255, .12); border: 1px solid rgba(0, 200, 255, .3);
+    color: var(--cyan); padding: 6px 18px; border-radius: 40px; font-size: .8rem; font-weight: 600;
+    letter-spacing: .04em; margin-bottom: 16px;
+}
+.hero-title { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.hero-title .category-icon { flex-shrink: 0; }
+.hero-title h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; color: #fff; overflow-wrap: anywhere; }
+.hero-title h1 .highlight { background: linear-gradient(90deg, var(--cyan), var(--blue-bright)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-lead { color: #b8cbe5; font-size: 1.05rem; margin-bottom: 26px; }
+
+.category-icon {
+    font-size: 2rem; color: var(--cyan); background: rgba(0, 200, 255, .08);
+    width: 56px; height: 56px; border-radius: 16px; border: 1px solid rgba(0, 200, 255, .2);
+    display: flex; align-items: center; justify-content: center;
+}
+
+.hero-img { border-radius: 24px; box-shadow: 0 20px 40px -12px rgba(0, 0, 0, .6); }
+
+/* ---------- Статистик ---------- */
+.stat {
+    background: rgba(18, 28, 50, .6); border: 1px solid var(--line); border-radius: 20px;
+    padding: 20px 16px; text-align: center;
+}
+.stat b { display: block; font-size: 1.9rem; font-weight: 800; color: var(--cyan); line-height: 1.1; }
+.stat span { color: var(--text-muted); font-size: .85rem; }
+
+/* ---------- Сургалтын карт ---------- */
+.program-card {
+    background: linear-gradient(160deg, #111c33, #0d1529); border: 1px solid var(--line);
+    border-radius: 24px; padding: 28px 24px; position: relative; overflow: hidden;
+    transition: border-color .3s, transform .3s, box-shadow .3s;
+}
+.program-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; opacity: .7;
+    background: linear-gradient(90deg, var(--cyan), var(--blue-deep));
+}
+.program-card { display: flex; flex-direction: column; }
+.program-card:hover { border-color: var(--cyan); transform: translateY(-6px); box-shadow: 0 24px 40px -18px rgba(0, 200, 255, .2); }
+
+.program-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.program-head .num { color: var(--cyan); font-weight: 800; font-size: .8rem; letter-spacing: .12em; }
+.program-head h3 { font-size: 1.25rem; font-weight: 700; color: #fff; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.program-card > p { color: var(--text-muted); font-size: .92rem; margin-bottom: 16px; }
+
+.course-list { list-style: none; display: flex; flex-direction: column; margin-bottom: 20px; flex-grow: 1; }
+.course-list li {
+    display: flex; align-items: flex-start; gap: 10px; color: #cdddf5; font-size: .94rem;
+    padding: 8px 0; border-bottom: 1px dashed rgba(255, 255, 255, .08);
+}
+.course-list li:last-child { border-bottom: none; }
+.course-list li i { color: var(--cyan); font-size: .55rem; margin-top: 8px; }
+.course-list li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+.program-card .btn { align-self: flex-start; }
+
+/* ---------- Холбоо барих ---------- */
+.cta-box {
+    background: linear-gradient(135deg, #0d1428 0%, #15203a 100%); border: 1.5px solid rgba(0, 200, 255, .3);
+    border-radius: 24px; padding: 32px 36px; box-shadow: 0 20px 30px -12px rgba(0, 0, 0, .5);
+}
+.cta-box h2 { font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.cta-box p { color: #b8cbe5; }
+.cta-box strong { color: var(--cyan); }
+
+/* ---------- Footer ---------- */
+footer { background: #060a14; padding: 40px 0 28px; border-top: 1px solid #1a2340; text-align: center; color: #7b93b5; font-size: .88rem; }
+footer strong { color: #fff; font-size: 1rem; display: block; margin-bottom: 10px; }
+footer .tagline { color: var(--cyan); font-weight: 500; letter-spacing: .04em; margin: 12px 0 18px; font-size: .9rem; }
+footer .phone-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 18px; }
+footer .phone-links a { color: var(--cyan); text-decoration: none; font-weight: 600; }

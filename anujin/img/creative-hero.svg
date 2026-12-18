@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" role="img" aria-label="Бүтээлч, үйлчилгээний чиглэл">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00c8ff"/><stop offset="1" stop-color="#0037ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#0037ff" stop-opacity=".35"/><stop offset="1" stop-color="#0a0f1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="320" rx="24" fill="#10172b"/>
+  <rect width="480" height="320" rx="24" fill="url(#glow)"/>
+  <rect x=".75" y=".75" width="478.5" height="318.5" rx="23.5" fill="none" stroke="#00c8ff" stroke-opacity=".25" stroke-width="1.5"/>
+  <!-- palette -->
+  <path d="M240 70c-52 0-94 38-94 86 0 46 40 84 92 84 14 0 20-8 20-17 0-12-12-14-12-26 0-10 8-16 20-16h34c24 0 40-14 40-36 0-44-46-75-100-75z" fill="url(#g)"/>
+  <circle cx="196" cy="128" r="12" fill="#0a0f1f"/><circle cx="238" cy="106" r="12" fill="#0a0f1f"/>
+  <circle cx="286" cy="118" r="12" fill="#0a0f1f"/><circle cx="178" cy="176" r="12" fill="#0a0f1f"/>
+  <!-- scissors -->
+  <g stroke="#7ee0ff" stroke-width="6" stroke-linecap="round" fill="none">
+    <circle cx="70" cy="238" r="14"/><circle cx="70" cy="282" r="14"/>
+    <path d="M82 246l60-34M82 274l60 34M100 258l40 0"/>
+  </g>
+  <!-- laptop -->
+  <g fill="none" stroke="#7ee0ff" stroke-width="6" stroke-linejoin="round">
+    <rect x="336" y="218" width="96" height="60" rx="8"/><path d="M322 292h124"/>
+  </g>
+  <!-- cup -->
+  <g fill="none" stroke="#7ee0ff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M230 262h56v22a22 22 0 0 1-22 22h-12a22 22 0 0 1-22-22z"/><path d="M286 270h8a10 10 0 0 1 0 20h-8"/>
+  </g>
+</svg>

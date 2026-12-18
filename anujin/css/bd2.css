@@ -1,0 +1,101 @@
+/* =====================================================
+   bd2.css — Бие даалт 2: интерактив веб (anu1–anu5, anu_lab3)
+   Responsive засвар, JavaScript-ийн боломжуудын загвар, төлөв, хөдөлгөөн.
+   Өнгө, зайг style.css-ийн хувьсагчаас авна.
+   ===================================================== */
+
+/* display:flex/grid-тэй элементийг [hidden] нууж чадахгүй байхаас сэргийлнэ */
+[hidden] { display: none !important; }
+
+/* Урт үг, холбоос жижиг дэлгэцэд хэвтээ гүйлгэлт үүсгэхгүй */
+.prose, .panel, .section-subtitle, .hero-lead { overflow-wrap: anywhere; }
+
+/* ---------- Ерөнхий төлөвүүд (ачаалж буй / амжилттай / хоосон / алдаа) ---------- */
+.bd2-state { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border: 1px dashed var(--line); border-radius: 14px; color: #b8cbe5; }
+.bd2-state i { color: var(--cyan); flex-shrink: 0; }
+.bd2-state.is-empty i { color: #ffd166; }
+.bd2-state.is-error { border-color: #ff6b81; color: #ffb3bf; }
+.bd2-state.is-error i { color: #ff6b81; }
+.bd2-state .btn { margin-left: auto; }
+.spinner { width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgba(0, 200, 255, .25); border-top-color: var(--cyan); animation: spin .8s linear infinite; flex-shrink: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Маягтын хариу ---------- */
+.bd2-result { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: #111c33; color: #cdddf5; font-size: .92rem; animation: pop-in .3s ease; }
+.bd2-result strong { color: #fff; }
+.bd2-result.is-ok { border-color: rgba(0, 200, 255, .5); }
+.bd2-result.is-error { border-color: #ff6b81; color: #ffb3bf; }
+.bd2-result ul { margin: 8px 0 0 18px; display: flex; flex-direction: column; gap: 2px; }
+.char-count { align-self: flex-end; color: var(--text-muted); font-size: .78rem; transition: color .2s; }
+.char-count.is-near { color: #ffd166; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- anu_lab3: мэргэжил хайх ---------- */
+.finder { max-width: 560px; margin: 0 auto 28px; display: flex; flex-direction: column; gap: 8px; }
+.finder-row { display: flex; gap: 10px; }
+.finder-row input { flex: 1; min-width: 0; }
+.finder-row .btn { flex-shrink: 0; }
+.finder-status { color: var(--text-muted); font-size: .88rem; min-height: 1.3em; }
+.course-list li.is-match span { color: var(--cyan); font-weight: 600; }
+.program-card { animation: pop-in .3s ease; }
+
+/* ---------- anu1: эрэмбэлэх ---------- */
+.sort-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+.sort-bar select { width: auto; flex: 0 1 260px; }
+.sort-status { color: var(--text-muted); font-size: .85rem; }
+.stack-table tbody tr { transition: background-color .4s ease; }
+.stack-table tbody tr.is-moved { background-color: rgba(0, 200, 255, .1); }
+
+/* ---------- anu4: элсэлтийн хуваарь (AJAX) ---------- */
+.filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+.chip { min-height: 40px; padding: 8px 18px; border-radius: 30px; border: 1px solid var(--line); background: transparent; color: #cdddf5; font-weight: 600; font-size: .85rem; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.chip:hover { border-color: var(--cyan); color: #fff; }
+.chip[aria-pressed="true"] { background: rgba(0, 200, 255, .12); border-color: var(--cyan); color: var(--cyan); }
+.chip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.sched-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+.sched-card { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(160deg, #111c33, #0d1529); animation: pop-in .35s ease both; transition: border-color .25s, transform .25s; }
+.sched-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+.sched-card h3 { color: #fff; font-size: 1.1rem; }
+.sched-card dl { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; }
+.sched-card dl div { display: flex; justify-content: space-between; gap: 12px; }
+.sched-card dt { color: var(--text-muted); }
+.sched-card dd { color: #cdddf5; font-weight: 600; text-align: right; }
+.seats { height: 6px; border-radius: 3px; background: #0b1222; overflow: hidden; }
+.seats > span { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--blue-deep)); transition: width .6s ease; }
+.sched-card.is-full .seats > span { background: #ff6b81; }
+.sched-card .btn { margin-top: auto; }
+.sched-card .btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+.tag { align-self: flex-start; font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: 3px 10px; border-radius: 20px; background: rgba(0, 200, 255, .12); color: var(--cyan); }
+.tag.is-eve { background: rgba(255, 105, 180, .14); color: #ff9fd0; }
+.field.is-filled select, .choices.is-filled { animation: flash 1.2s ease; }
+@keyframes flash { 0%, 100% { box-shadow: none; } 30% { box-shadow: 0 0 0 3px rgba(0, 200, 255, .45); } }
+
+/* ---------- anu2: алхмууд гарч ирэх ---------- */
+.steps.reveal li { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+.steps.reveal li.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Хүснэгт: жижиг дэлгэцэд карт болно ---------- */
+@media (max-width: 560px) {
+    .table-wrap:has(.stack-table) { overflow: visible; border: none; }
+    .stack-table { min-width: 0; }
+    .stack-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .stack-table, .stack-table tbody, .stack-table tr, .stack-table th, .stack-table td { display: block; }
+    .stack-table tbody { display: flex; flex-direction: column; gap: 10px; }
+    .stack-table tr { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #0d1529; }
+    .stack-table tbody th { padding: 0 0 8px; border-bottom: 1px dashed var(--line); font-size: 1rem; }
+    .stack-table td { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0 0; border: none; }
+    .stack-table td::before { content: attr(data-label); color: var(--text-muted); flex-shrink: 0; }
+    .stack-table td { text-align: right; }
+    .stack-table caption { display: block; padding: 10px 0 0; }
+    .finder-row { flex-direction: column; }
+    .sort-bar select { flex-basis: 100%; }
+    .bd2-state { flex-wrap: wrap; }
+    .bd2-state .btn { margin-left: 0; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spinner { animation-duration: 2s; }
+    .bd2-result, .program-card, .sched-card, .field.is-filled select, .choices.is-filled { animation: none; }
+    .chip, .sched-card, .seats > span, .stack-table tbody tr, .char-count { transition: none; }
+    .steps.reveal li { opacity: 1; transform: none; transition: none; }
+}

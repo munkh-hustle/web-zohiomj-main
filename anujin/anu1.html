@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гоо сайхны сургалт | UPDATE Мэргэжил сургалтын төв</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/labs.css">
+    <link rel="stylesheet" href="css/bd2.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-cube logo-symbol"></i>
+                <div class="logo-text">
+                    <span class="brand">UPDATE<span>.</span></span>
+                    <span class="sub">Мэргэжил сургалтын төв</span>
+                </div>
+            </a>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">НҮҮР</a>
+                <a href="../index.html" class="nav-link">БИДНИЙ ТУХАЙ</a>
+                <a href="../index.html#courses" class="nav-link active">СУРГАЛТУУД</a>
+                <a href="../index.html" class="nav-link">АЯЛАЛ</a>
+                <a href="../index.html" class="nav-link">СЕРТИФИКАТ</a>
+                <a href="../index.html" class="nav-link">ТҮНШЛЭГЧИД</a>
+                <a href="../index.html" class="nav-link">ДОТУУР БАЙР</a>
+                <a href="../index.html#contact" class="nav-link">БАЙРШИЛ</a>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="subnav" aria-label="Бүтээлч, үйлчилгээ чиглэлийн хуудсууд">
+        <div class="container">
+            <a href="anu_lab3.html">Бүгд</a>
+            <a href="anu1.html" aria-current="page">Гоо сайхан</a>
+            <a href="anu2.html">Оёдол эсгүүр</a>
+            <a href="anu3.html">Бармен</a>
+            <a href="anu4.html">Компьютер</a>
+            <a href="anu5.html">Засвар үйлчилгээ</a>
+        </div>
+    </nav>
+
+    <section class="page-hero" style="padding: 32px 0 40px;">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Нүүр</a> <i class="fas fa-chevron-right"></i>
+                <a href="anu_lab3.html">Бүтээлч, үйлчилгээ</a> <i class="fas fa-chevron-right"></i>
+                <span>Гоо сайхан</span>
+            </div>
+            <h1 style="font-size: 2.2rem; font-weight: 800; letter-spacing: -.03em; color: #fff; margin-bottom: 12px; overflow-wrap: anywhere;">Гоо сайхны сургалт</h1>
+            <p class="hero-lead" style="margin-bottom: 0; max-width: 640px;">Үсчин, гоо засалч, нүүр будалт, маникюр зэрэг гоо сайхны салбарын мэргэжлийг багшийн удирдлага дор практикаар эзэмшинэ.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="layout">
+                <main class="main prose">
+                    <div class="scene" role="img" aria-label="Гоо сайхны танхимын хөдөлгөөнт дүрс: хайч хайчилж, гэрлийн өнгө солигдож байна">
+                        <div class="layer far"></div>
+                        <div class="layer near"></div>
+                        <div class="scissors"><i class="fas fa-scissors" aria-hidden="true"></i></div>
+                    </div>
+                    <p class="hint" style="margin:8px 0 24px">Хайч хайчилж буй нь танхим ажиллаж байгааг, гэрлийн өнгө солигдох нь өдрийн цагийг, жижиг болон том цэг нь холын ба ойрын давхаргыг илэрхийлнэ.</p>
+                    <figure>
+                        <img class="hero-img" src="img/beauty.svg" width="480" height="320" alt="Гоо сайхны багаж хэрэгсэл: толь, самнуур, хумсны будаг">
+                        <figcaption>Гоо сайхны сургалтад ашиглах үндсэн багаж хэрэгсэл.</figcaption>
+                    </figure>
+
+                    <h2>Сургалтын төрөл</h2>
+                    <div class="sort-bar" hidden>
+                        <label for="sortBy">Эрэмбэлэх</label>
+                        <select id="sortBy" aria-controls="courseTable">
+                            <option value="">Анхны дараалал</option>
+                            <option value="name">Нэрээр (А–Я)</option>
+                            <option value="dur-asc">Хугацаа: богиноос урт</option>
+                            <option value="dur-desc">Хугацаа: уртаас богино</option>
+                            <option value="prac-desc">Практик: ихээс бага</option>
+                        </select>
+                        <span class="sort-status" id="sortStatus" aria-live="polite"></span>
+                    </div>
+                    <div class="table-wrap">
+                        <table id="courseTable" class="stack-table">
+                            <caption>Гоо сайхны салбарын сургалтууд. Бусад төрлийн мэдээллийг салбараас лавлана уу.</caption>
+                            <thead>
+                                <tr><th scope="col">Мэргэжил</th><th scope="col">Хугацаа</th><th scope="col">Практикийн хувь</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">Үсчин</th><td data-label="Хугацаа" data-value="90">3 сар</td><td data-label="Практикийн хувь" data-value="75">75%</td></tr>
+                                <tr><th scope="row">Гоо засалч</th><td data-label="Хугацаа" data-value="60">2 сар</td><td data-label="Практикийн хувь" data-value="70">70%</td></tr>
+                                <tr><th scope="row">Бариа засалч</th><td data-label="Хугацаа" data-value="42">6 долоо хоног</td><td data-label="Практикийн хувь" data-value="70">70%</td></tr>
+                                <tr><th scope="row">Шивээс</th><td data-label="Хугацаа" data-value="60">2 сар</td><td data-label="Практикийн хувь" data-value="80">80%</td></tr>
+                                <tr><th scope="row">Вакс</th><td data-label="Хугацаа" data-value="14">2 долоо хоног</td><td data-label="Практикийн хувь" data-value="80">80%</td></tr>
+                                <tr><th scope="row">Нүүр будалт</th><td data-label="Хугацаа" data-value="30">1 сар</td><td data-label="Практикийн хувь" data-value="75">75%</td></tr>
+                                <tr><th scope="row">Маникюр, педикюр</th><td data-label="Хугацаа" data-value="30">1 сар</td><td data-label="Практикийн хувь" data-value="80">80%</td></tr>
+                                <tr><th scope="row">Гуаша, сормуус</th><td data-label="Хугацаа" data-value="21">3 долоо хоног</td><td data-label="Практикийн хувь" data-value="80">80%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Сургалтаар юу сурах вэ</h2>
+                    <ul>
+                        <li>Багаж хэрэгслийг зөв сонгох, цэвэрлэх, ариутгах дүрэм.</li>
+                        <li>Үйлчлүүлэгчтэй ярилцаж, хэрэгцээг нь тодорхойлох ур чадвар.</li>
+                        <li>Багшийн хяналтан дор загварт үйлчилгээ үзүүлэх бодит дадлага.</li>
+                        <li>Ажлаа үнэлэх, үнэ тогтоох, өөрийн цагийн хуваарь гаргах үндэс.</li>
+                    </ul>
+
+                    <h2>Төгсөгчид хаана ажиллах вэ</h2>
+                    <p>Гоо сайхны салон, үсчин, студид ажиллах, эсвэл гэрээсээ болон түрээсийн талбайд бага хэмжээний бизнес эхлүүлэх боломжтой.</p>
+                </main>
+
+                <aside>
+                    <div class="panel">
+                        <h2>Товч мэдээлэл</h2>
+                        <dl class="facts">
+                            <div><dt>Хугацаа</dt><dd>2 долоо хоногоос 3 сар</dd></div>
+                            <div><dt>Бүлэг</dt><dd>Өдрийн, оройн</dd></div>
+                            <div><dt>Бүлгийн хэмжээ</dt><dd>8–12 суралцагч</dd></div>
+                            <div><dt>Төгсөлт</dt><dd>Сертификат</dd></div>
+                            <div><dt>Салбар</dt><dd>2 салбар</dd></div>
+                        </dl>
+                        <a href="#register" class="btn btn-primary">Бүртгүүлэх <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-alt" id="register">
+        <div class="container">
+            <h2 class="section-title">СУРГАЛТАД БҮРТГҮҮЛЭХ</h2>
+            <p class="section-subtitle">Мэдээллээ үлдээвэл салбарын ажилтан тантай холбогдож хуваарь, бүртгэлийн мэдээллийг өгнө. Яаралтай бол <a href="tel:+97677005589" style="color:var(--cyan)">+976 77 005589</a> дугаарт залгаарай.</p>
+            <div class="form-wrap">
+                <form action="#" method="get" data-bd2-form>
+                    <fieldset>
+                        <legend>Бүртгүүлэх хүсэлт: Гоо сайхан</legend>
+                        <div class="form-row">
+                            <div class="field"><label for="lastname">Овог</label><input type="text" id="lastname" name="lastname" required minlength="2" autocomplete="family-name"></div>
+                            <div class="field"><label for="firstname">Нэр</label><input type="text" id="firstname" name="firstname" required minlength="2" autocomplete="given-name"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="field"><label for="phone">Утасны дугаар</label><input type="tel" id="phone" name="phone" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="tel"><span class="hint">8 оронтой дугаар</span></div>
+                            <div class="field"><label for="email">И-мэйл</label><input type="email" id="email" name="email" autocomplete="email"></div>
+                        </div>
+                        <div class="field"><label for="direction">Сургалтын төрөл</label>
+                            <select id="direction" name="direction" required><option value="">— Сонгоно уу —</option><option value="0">Үсчин</option><option value="1">Гоо засалч</option><option value="2">Бариа засалч</option><option value="3">Шивээс</option><option value="4">Вакс</option><option value="5">Нүүр будалт</option><option value="6">Маникюр, педикюр</option><option value="7">Гуаша, сормуус</option></select></div>
+                        <div class="field"><span id="shift-label" style="font-size:.88rem;font-weight:600;color:#cdddf5">Бүлэг</span>
+                            <div class="choices" role="radiogroup" aria-labelledby="shift-label"><label class="choice"><input type="radio" name="shift" value="day" required> Өдрийн</label><label class="choice"><input type="radio" name="shift" value="eve"> Оройн</label></div></div>
+                        <div class="field"><label for="note">Асуулт, хүсэлт</label><textarea id="note" name="note" rows="3" maxlength="400"></textarea></div>
+                    </fieldset>
+                    <label class="choice"><input type="checkbox" name="consent" required> Миний мэдээллийг бүртгэлийн зорилгоор ашиглахыг зөвшөөрч байна.</label>
+                    <button type="submit" class="btn btn-primary">Хүсэлт илгээх <i class="fas fa-paper-plane"></i></button>
+                    <p class="hint">Энэ хувилбарт маягтын мэдээлэл серверт хадгалагдахгүй.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <strong>UPDATE МЭРГЭЖИЛ СУРГАЛТЫН ТӨВ</strong>
+            <p class="tagline">“ХҮССЭН МЭРГЭЖЛЭЭ ЭЗЭМШЭЭД ХҮРЭХ ИРЭЭДҮЙГЭЭ БҮТЭЭ.”</p>
+            <div class="phone-links">
+                <a href="tel:+97677005589">Салбар 1: +976 77 005589</a>
+                <a href="tel:+97677755589">Салбар 2: +976 77 755589</a>
+            </div>
+            <p>© 2026 UPDATE Мэргэжил сургалтын төв. Бүх эрх хуулиар хамгаалагдсан.</p>
+        </div>
+    </footer>
+
+    <script src="js/bd2.js" defer></script>
+</body>
+
+</html>

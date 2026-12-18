@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аяллын хөтөлбөртэй сургалт | UPDATE Мэргэжил сургалтын төв</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-cube logo-symbol"></i>
+                <div class="logo-text">
+                    <span class="brand">UPDATE<span>.</span></span>
+                    <span class="sub">Мэргэжил сургалтын төв</span>
+                </div>
+            </a>
+
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-burger">☰</label>
+
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link active">НҮҮР</a>
+                <a href="../index.html#about" class="nav-link">БИДНИЙ ТУХАЙ</a>
+                <a href="../index.html#principles" class="nav-link">ЗАРЧИМ</a>
+                <a href="../index.html#courses" class="nav-link">СУРГАЛТУУД</a>
+                <a href="../index.html#travel" class="nav-link">АЯЛАЛ</a>
+                <a href="../index.html#certificate" class="nav-link">СЕРТИФИКАТ</a>
+                <a href="../index.html#partners" class="nav-link">ТҮНШЛЭГЧИД</a>
+                <a href="../index.html#csr" class="nav-link">НИЙГМИЙН ХАРИУЦЛАГА</a>
+                <a href="../index.html#dorm" class="nav-link">ДОТУУР БАЙР</a>
+                <a href="../index.html#location" class="nav-link">БАЙРШИЛ</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="tr-hero">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Нүүр</a> / <a href="q.html">Бизнес, бусад</a> / Аялал
+            </div>
+            <div class="tr-plane">✈️</div>
+            <h1>Аяллын хөтөлбөртэй сургалт</h1>
+            <p>Сургалт + аялал. Мэргэжлийн ур чадвар эзэмшихийн хажуугаар тусгай аяллын хөтөлбөрт хамрагдана.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container tr-two">
+            <div class="card">
+                <h3>📚 Сургалт</h3>
+                <ul>
+                    <li>Мэргэжлийн онол, практик</li>
+                    <li>Туршлагатай багш нар</li>
+                    <li>Сертификат</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🧳 Аялал</h3>
+                <ul>
+                    <li>Тусгай бэлтгэсэн маршрут</li>
+                    <li>Хамт олны уур амьсгал</li>
+                    <li>Бодит орчин дахь дадлага</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <h2 class="section-title">Аяллаа эхлүүлье</h2>
+
+            <div class="scene" role="img" aria-label="Нисэх онгоц үүлсийн дундуур нисч, өдөр шөнө солигдож байна">
+                <div class="night"></div>
+                <div class="layer clouds-far"></div>
+                <div class="layer clouds-near"></div>
+                <div class="plane"><i class="fas fa-plane"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <h2 class="section-title">Аяллын хөтөлбөр</h2>
+
+            <div class="travel-slider">
+                <div class="card travel-slide" id="travelSlide" aria-live="polite">
+                    <div id="dayIcon"></div>
+                    <b id="dayNumber"></b>
+                    <h3 id="dayTitle"></h3>
+                    <p id="dayDescription"></p>
+                </div>
+
+                <div class="slider-controls">
+                    <button type="button" id="prevButton" class="slider-btn"><i class="fas fa-chevron-left"></i> Өмнөх</button>
+                    <span id="slideNumber"></span>
+                    <button type="button" id="nextButton" class="slider-btn">Дараах <i class="fas fa-chevron-right"></i></button>
+                </div>
+
+                <div class="day-buttons">
+                    <button type="button" class="day-btn active" data-index="0">Өдөр 1</button>
+                    <button type="button" class="day-btn" data-index="1">Өдөр 2-5</button>
+                    <button type="button" class="day-btn" data-index="2">Өдөр 6-7</button>
+                    <button type="button" class="day-btn" data-index="3">Өдөр 8</button>
+                </div>
+            </div>
+            <a href="#registration" class="btn">Бүртгүүлэх</a>
+        </div>
+    </section>
+
+    <section class="section" id="registration">
+        <div class="container">
+            <h2 class="section-title">Сургалтад бүртгүүлэх</h2>
+
+            <div class="card registration-box">
+                <div class="registration-info">
+                    <h3>Аяллын хөтөлбөртэй сургалт</h3>
+                    <p>Аяллын хугацаа: 8 өдөр</p>
+                    <p>Хэлбэр: Сургалт, аялал</p>
+                    <p>Гэрчилгээ: Сертификат</p>
+                </div>
+
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="fullName">Овог, нэр</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Овог, нэр" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Утасны дугаар</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Утасны дугаар" maxlength="8" pattern="[0-9]{8}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Цахим шуудан</label>
+                        <input type="email" id="email" name="email" placeholder="example@gmail.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="branch">Суралцах салбар</label>
+                        <select id="branch" name="branch" required>
+                            <option value="" selected disabled>Салбараа сонгоно уу</option>
+                            <option value="Салбар 1">Салбар 1</option>
+                            <option value="Салбар 2">Салбар 2</option>
+                        </select>
+                    </div>
+                    <p id="branchInfo"></p>
+
+                    <div class="payment-info">
+                        <span>Сургалтын төлбөр</span>
+                        <strong>Утсаар лавлах</strong>
+                    </div>
+
+                    <button type="submit" class="btn register-btn">Бүртгүүлэх</button>
+                    <p id="registrationMessage" role="status"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <strong>UPDATE МЭРГЭЖИЛ СУРГАЛТЫН ТӨВ</strong>
+            <div class="footer-phones">
+                <a href="tel:+97677005589">Салбар 1: +976 77 005589</a>
+                <a href="tel:+97677755589">Салбар 2: +976 77 755589</a>
+            </div>
+            <p>© 2026 UPDATE Мэргэжил сургалтын төв. Бүх эрх хуулиар хамгаалагдсан.</p>
+        </div>
+    </footer>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue: #0b4bff;
+            --cyan: #00c8ff;
+            --bg-dark: #0b0f1a;
+            --bg-card: #131b2b;
+            --border-dim: #26304a;
+            --text-soft: #b0c4de;
+            --text-muted: #9aaec9;
+        }
+
+        body {
+            background: var(--bg-dark);
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+            color: #e0e9f5;
+            line-height: 1.55;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul, ol {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        @media (min-width: 721px) {
+            .container {
+                width: 720px;
+            }
+        }
+
+        @media (min-width: 800px) {
+            .container {
+                width: 800px;
+            }
+        }
+
+        @media (min-width: 1000px) {
+            .container {
+                width: 960px;
+            }
+        }
+
+        .navbar {
+            background: rgba(10, 15, 31, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 200, 255, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+        }
+
+        .logo {
+            width: 220px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-symbol {
+            font-size: 1.8rem;
+            color: var(--cyan);
+            filter: drop-shadow(0 0 6px rgba(0, 200, 255, 0.5));
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-text .brand {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-text .brand span {
+            color: var(--cyan);
+        }
+
+        .logo-text .sub {
+            font-size: 0.55rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-link {
+            color: #cdddf5;
+            text-decoration: none;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 30px;
+            transition: all 0.2s;
+            white-space: nowrap;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffffff;
+            background: rgba(0, 200, 255, 0.1);
+        }
+
+        .nav-link.active {
+            color: var(--cyan);
+            background: rgba(0, 200, 255, 0.08);
+        }
+
+        .nav-toggle {
+            display: none;
+        }
+
+        .nav-burger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--cyan);
+            padding: 4px 8px;
+            margin-left: auto;
+        }
+
+        @media (max-width: 1399px) {
+            .nav-burger {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                background: #0f1626;
+                border-bottom: 1px solid #1f2a3f;
+                padding: 6px 24px 12px;
+            }
+
+            .nav-link {
+                padding: 10px 0;
+                border-radius: 0;
+                font-size: 0.8rem;
+                border-bottom: 1px solid #1a2338;
+            }
+
+            .nav-toggle:checked ~ .nav-menu {
+                display: flex;
+            }
+        }
+
+        .breadcrumb {
+            font-size: 1rem;
+            color: var(--text-soft);
+            margin-bottom: 16px;
+        }
+
+        .breadcrumb a {
+            color: var(--cyan);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .section {
+            padding: 52px 0;
+        }
+
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--blue);
+            color: #fff;
+            font-weight: 600;
+            padding: 13px 30px;
+            border-radius: 36px;
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            transition: 0.2s;
+        }
+
+        .btn:hover,
+        .btn:focus-visible {
+            background: #1a5aff;
+            transform: translateY(-2px);
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid var(--cyan);
+            outline-offset: 3px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            border-radius: 22px;
+            padding: 28px 26px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--cyan);
+        }
+
+        footer {
+            background: #080c15;
+            border-top: 1px solid #1a2338;
+            padding: 28px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #7b93b5;
+        }
+
+        footer strong {
+            display: block;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .footer-phones {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+            margin: 8px 0;
+        }
+
+        .footer-phones a {
+            color: var(--cyan);
+            font-weight: 600;
+        }
+
+        .tr-hero {
+            padding: 64px 0 56px;
+            background: radial-gradient(circle at 80% 20%, rgba(0, 55, 255, 0.25), transparent 60%),
+                radial-gradient(circle at 10% 80%, rgba(0, 200, 255, 0.12), transparent 50%),
+                linear-gradient(145deg, #0a0f1f 0%, #0d1428 100%);
+            border-bottom: 1px solid #1f2a3f;
+        }
+
+        .tr-plane {
+            font-size: 3.6rem;
+            line-height: 1;
+            margin-bottom: 14px;
+        }
+
+        .tr-hero h1 {
+            font-size: clamp(2rem, 6vw, 3.2rem);
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        .tr-hero p {
+            font-size: 1.05rem;
+            color: #b8cbe5;
+            max-width: 580px;
+        }
+
+        .tr-two {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+
+        @media (min-width: 721px) {
+            .tr-two {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .tr-two h3 {
+            font-size: 1.3rem;
+            color: var(--cyan);
+            margin-bottom: 14px;
+        }
+
+        .tr-two li {
+            padding: 8px 0;
+            color: #c4d4ec;
+        }
+
+        .tr-two li::before {
+            content: "✔ ";
+            color: var(--cyan);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .travel-slider {
+            max-width: 760px;
+            margin: 0 auto 30px;
+        }
+
+        .travel-slide {
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-top: 4px solid var(--cyan);
+        }
+
+        #dayIcon {
+            color: var(--cyan);
+            font-size: 3.5rem;
+            margin-bottom: 18px;
+        }
+
+        #dayNumber {
+            color: var(--cyan);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        #dayTitle {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        #dayDescription {
+            color: var(--text-soft);
+            font-size: 1rem;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .slider-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            border-radius: 10px;
+            color: #ffffff;
+            padding: 12px 20px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .slider-btn:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        #slideNumber {
+            color: var(--text-soft);
+            font-size: 0.95rem;
+        }
+
+        .day-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .day-btn {
+            flex: 1;
+            padding: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            border-radius: 10px;
+            color: var(--text-soft);
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .day-btn:hover {
+            border-color: var(--cyan);
+        }
+
+        .day-btn.active {
+            color: var(--cyan);
+            background: rgba(0, 200, 255, 0.1);
+            border-color: var(--cyan);
+        }
+
+        .slide-animation {
+            animation: slideFade 0.4s ease;
+        }
+
+        @keyframes slideFade {
+            from {
+                opacity: 0;
+                transform: translateX(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        #registration {
+            scroll-margin-top: 90px;
+            padding-top: 0;
+        }
+
+        .registration-box {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .registration-info {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-dim);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 26px;
+        }
+
+        .registration-info h3 {
+            color: var(--cyan);
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .registration-info p {
+            color: var(--text-soft);
+            margin-bottom: 5px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            color: var(--text-soft);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-dim);
+            border-radius: 10px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--cyan);
+        }
+
+        .form-group input::placeholder {
+            color: #9aaec9;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        #branchInfo {
+            color: var(--cyan);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        #branchInfo:empty {
+            display: none;
+        }
+
+        .payment-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 18px 0;
+            margin-bottom: 18px;
+            border-top: 1px solid var(--border-dim);
+        }
+
+        .payment-info strong {
+            color: var(--cyan);
+            font-size: 1.2rem;
+        }
+
+        button.btn {
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .register-btn {
+            width: 100%;
+        }
+
+        #registrationMessage {
+            margin-top: 16px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 720px) {
+            .travel-slide {
+                min-height: 250px;
+                padding: 22px 18px;
+            }
+
+            #dayIcon {
+                font-size: 2.8rem;
+            }
+
+            #dayTitle {
+                font-size: 1.4rem;
+            }
+
+            .slider-btn {
+                padding: 10px 12px;
+                font-size: 0.85rem;
+            }
+
+            .day-btn {
+                flex: 1 1 40%;
+            }
+
+            .registration-box {
+                padding: 22px 18px;
+            }
+
+            .payment-info strong {
+                font-size: 1rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .slide-animation {
+                animation: none;
+            }
+
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        .scene {
+            position: relative;
+            height: clamp(200px, 38vw, 320px);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid #1e2c48;
+            background: linear-gradient(180deg, #4aa8ff 0%, #bfe6ff 100%);
+        }
+
+        /*тэнгэр өдөр - шөнө - өдөр болно */
+        .night {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #020617, #1e1b4b);
+            opacity: 0;
+            animation: day-night 16s ease-in-out infinite alternate;
+        }
+
+        /* Үүл 200% өргөн, зураг 50% тул -50% гүйхэд тасалдалгүй давтагдана */
+        .layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background-size: 50% 100%;
+            background-repeat: repeat-x;
+        }
+
+        .clouds-far {
+            opacity: 0.4;
+            background-image:
+                radial-gradient(ellipse 50px 16px at 20% 25%, #fff 60%, transparent 62%),
+                radial-gradient(ellipse 60px 18px at 65% 40%, #fff 60%, transparent 62%),
+                radial-gradient(ellipse 45px 14px at 90% 20%, #fff 60%, transparent 62%);
+            animation: drift 40s linear infinite;
+            animation-delay: -8s;
+        }
+
+        .clouds-near {
+            opacity: 0.9;
+            background-image:
+                radial-gradient(ellipse 80px 26px at 12% 30%, #fff 60%, transparent 62%),
+                radial-gradient(ellipse 100px 30px at 55% 68%, #fff 60%, transparent 62%),
+                radial-gradient(ellipse 70px 22px at 85% 22%, #fff 60%, transparent 62%);
+            animation: drift 12s linear infinite;
+        }
+
+        .plane {
+            position: absolute;
+            left: 18%;
+            top: 42%;
+            font-size: clamp(2.2rem, 8vw, 4rem);
+            color: #ffffff;
+            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+            animation: fly 3s ease-in-out infinite;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes day-night {
+            from { opacity: 0; }
+            to   { opacity: 0.85; }
+        }
+
+        @keyframes drift {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        @keyframes fly {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50%      { transform: translateY(-14px) rotate(-4deg); }
+        }
+
+        /* Reduced motion*/
+        @media (prefers-reduced-motion: reduce) {
+            .night,
+            .layer,
+            .plane {
+                animation: none;
+            }
+
+            .btn,
+            .card,
+            .nav-links a {
+                transition: none;
+            }
+
+            .btn:hover,
+            .btn:focus-visible {
+                transform: none;
+            }
+        }
+
+    </style>
+
+    <script>
+        const travelDays = [
+            {
+                day: "ӨДӨР 1",
+                title: "Аяллын эхлэл",
+                description: "Уулзаж, танилцах.",
+                icon: "fas fa-plane-departure"
+            },
+            {
+                day: "ӨДӨР 2-5",
+                title: "Мэргэжлийн дадлага",
+                description: "Тухайн газар дээр суралцах.",
+                icon: "fas fa-book-open"
+            },
+            {
+                day: "ӨДӨР 6-7",
+                title: "Аялал",
+                description: "Шинэ газар үзнэ.",
+                icon: "fas fa-suitcase"
+            },
+            {
+                day: "ӨДӨР 8",
+                title: "Аяллын төгсгөл",
+                description: "Буцаж, сертификатаа авна.",
+                icon: "fas fa-graduation-cap"
+            }
+        ];
+
+        let currentSlide = 0;
+
+        const travelSlide = document.getElementById("travelSlide");
+        const dayIcon = document.getElementById("dayIcon");
+        const dayNumber = document.getElementById("dayNumber");
+        const dayTitle = document.getElementById("dayTitle");
+        const dayDescription = document.getElementById("dayDescription");
+        const slideNumber = document.getElementById("slideNumber");
+        const dayButtons = document.querySelectorAll(".day-btn");
+        const prevButton = document.getElementById("prevButton");
+        const nextButton = document.getElementById("nextButton");
+
+        function showSlide() {
+            const slide = travelDays[currentSlide];
+
+            dayIcon.innerHTML = '<i class="' + slide.icon + '" aria-hidden="true"></i>';
+            dayNumber.textContent = slide.day;
+            dayTitle.textContent = slide.title;
+            dayDescription.textContent = slide.description;
+            slideNumber.textContent = (currentSlide + 1) + " / " + travelDays.length;
+
+            dayButtons.forEach(function(button, index) {
+                button.classList.toggle("active", index === currentSlide);
+                button.setAttribute("aria-pressed", index === currentSlide);
+            });
+
+            travelSlide.classList.remove("slide-animation");
+            void travelSlide.offsetWidth;
+            travelSlide.classList.add("slide-animation");
+        }
+
+        nextButton.addEventListener("click", function() {
+            currentSlide++;
+
+            if (currentSlide >= travelDays.length) {
+                currentSlide = 0;
+            }
+
+            showSlide();
+        });
+
+        prevButton.addEventListener("click", function() {
+            currentSlide--;
+
+            if (currentSlide < 0) {
+                currentSlide = travelDays.length - 1;
+            }
+
+            showSlide();
+        });
+
+        dayButtons.forEach(function(button) {
+            button.addEventListener("click", function() {
+                currentSlide = Number(button.dataset.index);
+                showSlide();
+            });
+        });
+
+        showSlide();
+
+        const registrationForm = document.getElementById("registrationForm");
+        const registrationMessage = document.getElementById("registrationMessage");
+        const branch = document.getElementById("branch");
+        const branchInfo = document.getElementById("branchInfo");
+
+        branch.addEventListener("change", function() {
+            if (branch.value === "Салбар 1") {
+                branchInfo.textContent = "Холбоо барих утас: 77005589";
+            } else if (branch.value === "Салбар 2") {
+                branchInfo.textContent = "Холбоо барих утас: 77755589";
+            } else {
+                branchInfo.textContent = "";
+            }
+        });
+
+        registrationForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById("fullName").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const selectedBranch = branch.value;
+
+            registrationMessage.style.color = "#ff8080";
+
+            if (fullName.length < 2) {
+                registrationMessage.textContent = "Овог, нэрээ зөв оруулна уу.";
+                return;
+            }
+
+            if (!/^[0-9]{8}$/.test(phone)) {
+                registrationMessage.textContent = "8 оронтой утасны дугаар оруулна уу.";
+                return;
+            }
+
+            if (email === "") {
+                registrationMessage.textContent = "Цахим шуудангаа оруулна уу.";
+                return;
+            }
+
+            if (selectedBranch === "") {
+                registrationMessage.textContent = "Суралцах салбараа сонгоно уу.";
+                return;
+            }
+
+            registrationMessage.style.color = "#4ade80";
+            registrationMessage.textContent = fullName + ", таны мэдээллийг хүлээн авлаа. Бид удахгүй холбогдох болно.";
+        });
+
+        registrationForm.addEventListener("input", function() {
+            registrationMessage.textContent = "";
+        });
+
+        registrationForm.addEventListener("change", function() {
+            registrationMessage.textContent = "";
+        });
+    </script>
+
+</body>
+
+</html>

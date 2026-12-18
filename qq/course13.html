@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сошиал маркетинг | UPDATE Мэргэжил сургалтын төв</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue: #0b4bff;
+            --cyan: #00c8ff;
+            --bg-dark: #0a0f1f;
+            --bg-card: #10172b;
+            --border-dim: #1e2c48;
+            --text-soft: #b0c4de;
+            --text-muted: #9aaec9;
+        }
+
+        body {
+            background: var(--bg-dark);
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+            color: #eef4ff;
+            line-height: 1.55;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul, ol {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        @media (min-width: 721px) {
+            .container {
+                width: 720px;
+            }
+        }
+
+        @media (min-width: 800px) {
+            .container {
+                width: 800px;
+            }
+        }
+
+        @media (min-width: 1000px) {
+            .container {
+                width: 960px;
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(10, 15, 31, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 200, 255, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+        }
+
+        .logo {
+            width: 220px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-symbol {
+            font-size: 1.8rem;
+            color: var(--cyan);
+            filter: drop-shadow(0 0 6px rgba(0, 200, 255, 0.5));
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-text .brand {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-text .brand span {
+            color: var(--cyan);
+        }
+
+        .logo-text .sub {
+            font-size: 0.55rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-link {
+            color: #cdddf5;
+            text-decoration: none;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 30px;
+            transition: all 0.2s;
+            white-space: nowrap;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background: rgba(0, 200, 255, 0.1);
+        }
+
+        .nav-link.active {
+            color: var(--cyan);
+            background: rgba(0, 200, 255, 0.08);
+        }
+
+        .nav-toggle {
+            display: none;
+        }
+
+        .nav-burger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--cyan);
+            padding: 4px 8px;
+            margin-left: auto;
+        }
+
+        @media (max-width: 1399px) {
+            .nav-burger {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                background: #0f1626;
+                border-bottom: 1px solid #1f2a3f;
+                padding: 6px 24px 12px;
+            }
+
+            .nav-link {
+                padding: 10px 0;
+                border-radius: 0;
+                font-size: 0.8rem;
+                border-bottom: 1px solid #1a2338;
+            }
+
+            .nav-toggle:checked ~ .nav-menu {
+                display: flex;
+            }
+        }
+
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            margin-bottom: 16px;
+        }
+
+        .breadcrumb a {
+            color: var(--cyan);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .section {
+            padding: 52px 0;
+        }
+
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(95deg, #0037ff, #1a6aff);
+            color: white;
+            font-weight: 600;
+            padding: 13px 30px;
+            border-radius: 36px;
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            box-shadow: 0 8px 18px rgba(0, 55, 255, 0.35);
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: linear-gradient(95deg, #1a6aff, #0037ff);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 55, 255, 0.45);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            border-radius: 22px;
+            padding: 28px 26px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--cyan);
+        }
+
+        footer {
+            background: #060a14;
+            border-top: 1px solid #1a2340;
+            padding: 28px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #7b93b5;
+        }
+
+        footer strong {
+            display: block;
+            color: white;
+            margin-bottom: 6px;
+        }
+
+        .footer-phones {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+            margin: 8px 0;
+        }
+
+        .footer-phones a {
+            color: var(--cyan);
+            font-weight: 600;
+        }
+
+        .mk-banner {
+            text-align: center;
+            padding: 70px 0 96px;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(0, 55, 255, 0.25), transparent 60%),
+                radial-gradient(circle at 10% 80%, rgba(0, 200, 255, 0.12), transparent 50%),
+                linear-gradient(145deg, #0a0f1f 0%, #0d1428 100%);
+            border-bottom: 1px solid #1e2c48;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 200, 255, 0.12);
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            color: var(--cyan);
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            margin-bottom: 18px;
+            backdrop-filter: blur(4px);
+        }
+
+        .mk-banner h1 {
+            font-size: clamp(2.2rem, 7vw, 3.4rem);
+            font-weight: 800;
+            color: white;
+            margin: 0 0 16px;
+            line-height: 1.2;
+        }
+
+        .mk-banner h1 .highlight {
+            background: linear-gradient(90deg, var(--cyan), #1a6aff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .mk-banner p {
+            font-size: 1.1rem;
+            color: #b9cce7;
+            max-width: 620px;
+            margin: 0 auto 28px;
+        }
+
+        .mk-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: -52px;
+            position: relative;
+        }
+
+        .mk-stat {
+            text-align: center;
+            padding: 20px 8px;
+        }
+
+        .mk-stat b {
+            display: block;
+            font-size: 1.4rem;
+            color: var(--cyan);
+        }
+
+        .mk-stat span {
+            font-size: 0.85rem;
+            color: var(--text-soft);
+        }
+
+        .mk-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+
+        @media (min-width: 721px) {
+            .mk-cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .mk-card {
+            text-align: center;
+        }
+
+        .mk-icon {
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+        }
+
+        .mk-card h3 {
+            font-size: 1.2rem;
+            color: white;
+            margin-bottom: 6px;
+        }
+
+        .mk-card p {
+            font-size: 0.95rem;
+            color: #9cb0cf;
+        }
+
+        .mk-platforms {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 34px;
+        }
+
+        .mk-platforms {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 34px;
+        }
+
+        @media (max-width: 720px) {
+            .mk-banner h1 {
+                font-size: 1.9rem;
+            }
+
+            .mk-stats {
+                grid-template-columns: 1fr;
+                margin-top: 24px;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .platform-heading {
+            text-align: center;
+            font-size: 1.4rem;
+            margin-top: 42px;
+            color: white;
+        }
+
+        .platform-btn {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-dim);
+            border-radius: 30px;
+            color: var(--text-soft);
+            padding: 12px 22px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .platform-btn i {
+            font-size: 1.1rem;
+            margin-right: 6px;
+        }
+
+        .platform-btn:hover {
+            border-color: var(--cyan);
+            transform: translateY(-3px);
+        }
+
+        .platform-btn.active {
+            background: rgba(0, 200, 255, 0.12);
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        .platform-content {
+            max-width: 700px;
+            margin: 28px auto 0;
+        }
+
+        .platform-content h3 {
+            color: var(--cyan);
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .platform-content p {
+            color: var(--text-soft);
+            margin-bottom: 20px;
+        }
+
+        #platformSkills li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            color: var(--text-soft);
+            border-bottom: 1px solid var(--border-dim);
+        }
+
+        #platformSkills li:last-child {
+            border-bottom: none;
+        }
+
+        #platformSkills i {
+            color: var(--cyan);
+            margin-top: 4px;
+        }
+
+        .platform-animation {
+            animation: platformFade 0.4s ease;
+        }
+
+        @keyframes platformFade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #registration {
+            scroll-margin-top: 90px;
+            padding-top: 0;
+        }
+
+        .registration-box {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .registration-info {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-dim);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 26px;
+        }
+
+        .registration-info h3 {
+            color: var(--cyan);
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .registration-info p {
+            color: var(--text-soft);
+            margin-bottom: 5px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            color: var(--text-soft);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-dim);
+            border-radius: 10px;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--cyan);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        #branchInfo {
+            color: var(--cyan);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        #branchInfo:empty {
+            display: none;
+        }
+
+        .payment-box {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-dim);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .payment-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            color: var(--text-soft);
+        }
+
+        .payment-row strong {
+            color: white;
+        }
+
+        .payment-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid var(--border-dim);
+            padding-top: 16px;
+            margin-top: 10px;
+        }
+
+        .payment-total strong {
+            color: var(--cyan);
+            font-size: 1.4rem;
+        }
+
+        .payment-note {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 18px;
+        }
+
+        button.btn {
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .register-btn {
+            width: 100%;
+        }
+
+        #registrationMessage {
+            margin-top: 16px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 720px) {
+            .platform-heading {
+                font-size: 1.2rem;
+            }
+
+            .mk-platforms {
+                gap: 10px;
+            }
+
+            .mk-platforms li {
+                flex: 1 1 40%;
+            }
+
+            .platform-btn {
+                width: 100%;
+                padding: 12px 8px;
+                font-size: 0.85rem;
+            }
+
+            .platform-content {
+                padding: 22px 18px;
+            }
+
+            .registration-box {
+                padding: 22px 18px;
+            }
+
+            .payment-total strong {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .platform-animation {
+                animation: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-cube logo-symbol"></i>
+                <div class="logo-text">
+                    <span class="brand">UPDATE<span>.</span></span>
+                    <span class="sub">Мэргэжил сургалтын төв</span>
+                </div>
+            </a>
+
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-burger">☰</label>
+
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link active">НҮҮР</a>
+                <a href="../index.html#about" class="nav-link">БИДНИЙ ТУХАЙ</a>
+                <a href="../index.html#principles" class="nav-link">ЗАРЧИМ</a>
+                <a href="../index.html#courses" class="nav-link">СУРГАЛТУУД</a>
+                <a href="../index.html#travel" class="nav-link">АЯЛАЛ</a>
+                <a href="../index.html#certificate" class="nav-link">СЕРТИФИКАТ</a>
+                <a href="../index.html#partners" class="nav-link">ТҮНШЛЭГЧИД</a>
+                <a href="../index.html#csr" class="nav-link">НИЙГМИЙН ХАРИУЦЛАГА</a>
+                <a href="../index.html#dorm" class="nav-link">ДОТУУР БАЙР</a>
+                <a href="../index.html#location" class="nav-link">БАЙРШИЛ</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="mk-banner">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Нүүр</a> / <a href="q.html">Бизнес, бусад</a> / Сошиал маркетинг
+            </div>
+            <span class="hero-badge"><i class="fas fa-bullhorn" style="margin-right: 6px;"></i> БИЗНЕС, БУСАД</span>
+            <h1><span class="highlight">СОШИАЛ</span> МАРКЕТИНГ</h1>
+            <p>Дижитал маркетинг, контент. Сошиал сувгаар бүтээгдэхүүн сурталчлах, зар ажиллуулахыг сурна.</p>
+            <a href="#registration" class="btn">Бүртгүүлэх</a>
+        </div>
+    </section>
+
+    <div class="container mk-stats">
+        <div class="card mk-stat">
+            <b>3 сар</b>
+            <span>Хугацаа</span>
+        </div>
+        <div class="card mk-stat">
+            <b>199000₮</b>
+            <span>Төлбөр</span>
+        </div>
+        <div class="card mk-stat">
+            <b>Гэрчилгээ</b>
+            <span>Сертификат</span>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Та юу сурах вэ?</h2>
+
+            <div class="mk-cards">
+                <div class="card mk-card">
+                    <div class="mk-icon">🎨</div>
+                    <h3>Контент бүтээх</h3>
+                    <p>Зураг, богино видео, бичвэр.</p>
+                </div>
+                <div class="card mk-card">
+                    <div class="mk-icon">🎯</div>
+                    <h3>Зар ажиллуулах</h3>
+                    <p>Зорилтот хэрэглэгч, төсөв.</p>
+                </div>
+                <div class="card mk-card">
+                    <div class="mk-icon">📊</div>
+                    <h3>Дүн шинжилгээ</h3>
+                    <p>Үр дүнг хэмжих.</p>
+                </div>
+            </div>
+
+            <h2 class="platform-heading">Та ямар платформ сонирхож байна вэ?</h2>
+
+            <ul class="mk-platforms">
+                <li>
+                    <button type="button" class="platform-btn active" data-platform="facebook" aria-pressed="true"><i class="fab fa-facebook"></i> Facebook</button>
+                </li>
+                <li>
+                    <button type="button" class="platform-btn" data-platform="instagram" aria-pressed="false"><i class="fab fa-instagram"></i> Instagram</button>
+                </li>
+                <li>
+                    <button type="button" class="platform-btn" data-platform="tiktok" aria-pressed="false"><i class="fab fa-tiktok"></i> TikTok</button>
+                </li>
+                <li>
+                    <button type="button" class="platform-btn" data-platform="youtube" aria-pressed="false"><i class="fab fa-youtube"></i> YouTube</button>
+                </li>
+            </ul>
+
+            <div class="card platform-content" id="platformContent" aria-live="polite">
+                <h3 id="platformTitle"></h3>
+                <p id="platformDescription"></p>
+                <ul id="platformSkills"></ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="registration">
+        <div class="container">
+            <h2 class="section-title">Сургалтад бүртгүүлэх</h2>
+
+            <div class="card registration-box">
+                <div class="registration-info">
+                    <h3>Сошиал маркетинг</h3>
+                    <p>Хугацаа: 3 сар</p>
+                    <p>Төлбөр: 199,000₮</p>
+                    <p>Гэрчилгээ: Сертификат</p>
+                </div>
+
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="fullName">Овог, нэр</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Овог, нэр" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Утасны дугаар</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Утасны дугаар" maxlength="8" pattern="[0-9]{8}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Цахим шуудан</label>
+                        <input type="email" id="email" name="email" placeholder="example@gmail.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="branch">Суралцах салбар</label>
+                        <select id="branch" name="branch" required>
+                            <option value="" selected disabled>Салбараа сонгоно уу</option>
+                            <option value="Салбар 1">Салбар 1</option>
+                            <option value="Салбар 2">Салбар 2</option>
+                        </select>
+                    </div>
+                    <p id="branchInfo"></p>
+
+                    <div class="form-group">
+                        <label for="paymentPlan">Төлбөрийн нөхцөл</label>
+                        <select id="paymentPlan" name="paymentPlan">
+                            <option value="1">Бүтэн төлөх</option>
+                            <option value="2">2 хувааж төлөх</option>
+                            <option value="3">3 хувааж төлөх</option>
+                        </select>
+                    </div>
+
+                    <div class="payment-box">
+                        <div id="paymentDetails"></div>
+                        <div class="payment-total">
+                            <span>Нийт төлбөр</span>
+                            <strong>199,000₮</strong>
+                        </div>
+                    </div>
+
+                    <p class="payment-note">Хувааж төлөх нөхцөлийг сургалтын төвөөс тодруулна уу.</p>
+                    <button type="submit" class="btn register-btn">Бүртгүүлэх</button>
+                    <p id="registrationMessage" role="status"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <strong>UPDATE МЭРГЭЖИЛ СУРГАЛТЫН ТӨВ</strong>
+            <div class="footer-phones">
+                <a href="tel:+97677005589">Салбар 1: +976 77 005589</a>
+                <a href="tel:+97677755589">Салбар 2: +976 77 755589</a>
+            </div>
+            <p>© 2026 UPDATE Мэргэжил сургалтын төв. Бүх эрх хуулиар хамгаалагдсан.</p>
+        </div>
+    </footer>
+
+    <script>
+
+        const platformData = {
+            facebook: {
+                title: "Facebook маркетинг",
+                description: "Facebook ашиглан бүтээгдэхүүн, үйлчилгээг сурталчлах.",
+                skills: [
+                    "Бизнесийн хуудас хөгжүүлэх",
+                    "Зорилтот хэрэглэгч тодорхойлох",
+                    "Сурталчилгааны үр дүнг шинжлэх"
+                ]
+            },
+            instagram: {
+                title: "Instagram маркетинг",
+                description: "Зураг, бичлэгээр хэрэглэгчдэд хүрэх.",
+                skills: [
+                    "Reels, Story контент бүтээх",
+                    "Контентын загвар боловсруулах",
+                    "Хуудасны хандалтыг шинжлэх"
+                ]
+            },
+            tiktok: {
+                title: "TikTok маркетинг",
+                description: "Богино хэмжээний видео контент хөгжүүлэх.",
+                skills: [
+                    "Видео контент төлөвлөх",
+                    "Тренд судлах",
+                    "Хэрэглэгчийн оролцоог нэмэгдүүлэх"
+                ]
+            },
+            youtube: {
+                title: "YouTube маркетинг",
+                description: "Видео контентоор бүтээгдэхүүн, үйлчилгээг таниулах.",
+                skills: [
+                    "YouTube суваг хөгжүүлэх",
+                    "Видео контент төлөвлөх",
+                    "Үзэлтийн мэдээлэл шинжлэх"
+                ]
+            }
+        };
+
+        const platformButtons = document.querySelectorAll(".platform-btn");
+        const platformContent = document.getElementById("platformContent");
+        const platformTitle = document.getElementById("platformTitle");
+        const platformDescription = document.getElementById("platformDescription");
+        const platformSkills = document.getElementById("platformSkills");
+
+        function showPlatform(platform) {
+            const data = platformData[platform];
+
+            platformTitle.textContent = data.title;
+            platformDescription.textContent = data.description;
+            platformSkills.innerHTML = "";
+
+            data.skills.forEach(function(skill) {
+                const li = document.createElement("li");
+                const icon = document.createElement("i");
+                const text = document.createElement("span");
+
+                icon.className = "fas fa-check-circle";
+                icon.setAttribute("aria-hidden", "true");
+                text.textContent = skill;
+
+                li.appendChild(icon);
+                li.appendChild(text);
+                platformSkills.appendChild(li);
+            });
+
+            platformContent.classList.remove("platform-animation");
+            void platformContent.offsetWidth;
+            platformContent.classList.add("platform-animation");
+        }
+
+        platformButtons.forEach(function(button) {
+            button.addEventListener("click", function() {
+                platformButtons.forEach(function(btn) {
+                    btn.classList.remove("active");
+                    btn.setAttribute("aria-pressed", "false");
+                });
+
+                button.classList.add("active");
+                button.setAttribute("aria-pressed", "true");
+
+                showPlatform(button.dataset.platform);
+            });
+        });
+
+        showPlatform("facebook");
+
+        const coursePrice = 199000;
+        const paymentPlan = document.getElementById("paymentPlan");
+        const paymentDetails = document.getElementById("paymentDetails");
+
+        function calculatePayment() {
+            const installments = Number(paymentPlan.value);
+            const amount = Math.floor(coursePrice / installments);
+            const remainder = coursePrice % installments;
+
+            paymentDetails.innerHTML = "";
+
+            for (let i = 1; i <= installments; i++) {
+                let payment = amount;
+
+                if (i === installments) {
+                    payment += remainder;
+                }
+
+                const row = document.createElement("div");
+                row.className = "payment-row";
+
+                const label = document.createElement("span");
+                label.textContent = i + "-р төлөлт";
+
+                const price = document.createElement("strong");
+                price.textContent = payment.toLocaleString("en-US") + "₮";
+
+                row.appendChild(label);
+                row.appendChild(price);
+                paymentDetails.appendChild(row);
+            }
+        }
+
+        paymentPlan.addEventListener("change", calculatePayment);
+
+        calculatePayment();
+
+        const registrationForm = document.getElementById("registrationForm");
+        const registrationMessage = document.getElementById("registrationMessage");
+        const branch = document.getElementById("branch");
+        const branchInfo = document.getElementById("branchInfo");
+
+        branch.addEventListener("change", function() {
+            if (branch.value === "Салбар 1") {
+                branchInfo.textContent = "Холбоо барих утас: 77005589";
+            } else if (branch.value === "Салбар 2") {
+                branchInfo.textContent = "Холбоо барих утас: 77755589";
+            } else {
+                branchInfo.textContent = "";
+            }
+        });
+
+        registrationForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById("fullName").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const selectedBranch = branch.value;
+
+            registrationMessage.style.color = "#ff8080";
+
+            if (fullName.length < 2) {
+                registrationMessage.textContent = "Овог, нэрээ зөв оруулна уу.";
+                return;
+            }
+
+            if (!/^[0-9]{8}$/.test(phone)) {
+                registrationMessage.textContent = "8 оронтой утасны дугаар оруулна уу.";
+                return;
+            }
+
+            if (email === "") {
+                registrationMessage.textContent = "Цахим шуудангаа оруулна уу.";
+                return;
+            }
+
+            if (selectedBranch === "") {
+                registrationMessage.textContent = "Суралцах салбараа сонгоно уу.";
+                return;
+            }
+
+            registrationMessage.style.color = "#4ade80";
+            registrationMessage.textContent = fullName + ", таны мэдээллийг хүлээн авлаа. Бид удахгүй холбогдох болно.";
+        });
+
+        registrationForm.addEventListener("input", function() {
+            registrationMessage.textContent = "";
+        });
+
+        registrationForm.addEventListener("change", function() {
+            registrationMessage.textContent = "";
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гагнуурчин | UPDATE Мэргэжил сургалтын төв</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue: #0b4bff;
+            --cyan: #00c8ff;
+            --bg-dark: #0a0f1f;
+            --bg-card: #10172b;
+            --border-dim: #1e2c48;
+            --text-soft: #b0c4de;
+        }
+
+        body {
+            background: var(--bg-dark);
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+            color: #eef4ff;
+            line-height: 1.55;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul,
+        ol {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        @media (min-width: 721px) {
+            .container {
+                width: 720px;
+            }
+        }
+
+        @media (min-width: 800px) {
+            .container {
+                width: 800px;
+            }
+        }
+
+        @media (min-width: 1000px) {
+            .container {
+                width: 960px;
+            }
+        }
+
+        .navbar {
+            background: rgba(10, 15, 31, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 200, 255, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-flex {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 6px 16px;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            position: relative;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-symbol {
+            font-size: 1.8rem;
+            color: var(--cyan);
+            filter: drop-shadow(0 0 6px rgba(0, 200, 255, 0.5));
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-text .brand {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-text .brand span {
+            color: var(--cyan);
+        }
+
+        .logo-text .sub {
+            font-size: 0.55rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            color: #9aaec9;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px 6px;
+        }
+
+        .nav-links a {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #cdddf5;
+            padding: 7px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: 0.15s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--cyan);
+            background: rgba(0, 200, 255, 0.12);
+        }
+
+        .nav-toggle {
+            display: none;
+        }
+
+        .nav-burger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: var(--cyan);
+            padding: 4px 8px;
+            margin-left: auto;
+        }
+
+        @media (max-width: 1199px) {
+            .nav-burger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                background: #0a0f1f;
+                border-bottom: 1px solid #1e2c48;
+                padding: 6px 16px 12px;
+            }
+
+            .nav-links a {
+                padding: 10px 0;
+                font-size: 0.8rem;
+                border-radius: 0;
+                border-bottom: 1px solid #1a2338;
+            }
+
+            .nav-links a:hover,
+            .nav-links a.active {
+                background: none;
+            }
+
+            .nav-toggle:checked~.nav-links {
+                display: flex;
+            }
+        }
+
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            margin-bottom: 16px;
+        }
+
+        .breadcrumb a {
+            color: var(--cyan);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .section {
+            padding: 52px 0;
+        }
+
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 28px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(95deg, #0037ff, #1a6aff);
+            color: #fff;
+            font-weight: 600;
+            padding: 13px 30px;
+            border-radius: 36px;
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            box-shadow: 0 8px 18px rgba(0, 55, 255, 0.35);
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: linear-gradient(95deg, #1a6aff, #0037ff);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 55, 255, 0.45);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            border-radius: 22px;
+            padding: 28px 26px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--cyan);
+        }
+
+        /* Hero – matches index design */
+        .hr-hero {
+            padding: 70px 0 60px;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(0, 55, 255, 0.25), transparent 60%),
+                radial-gradient(circle at 10% 80%, rgba(0, 200, 255, 0.12), transparent 50%),
+                linear-gradient(145deg, #0a0f1f 0%, #0d1428 100%);
+            border-bottom: 1px solid #1e2c48;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hr-split {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        @media (min-width: 721px) {
+            .hr-split {
+                grid-template-columns: 1.3fr 1fr;
+            }
+        }
+
+        .hr-split h1 {
+            font-size: clamp(2.2rem, 6vw, 3.2rem);
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hr-split h1 .highlight {
+            background: linear-gradient(90deg, var(--cyan), #1a6aff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hr-split p {
+            font-size: 1.05rem;
+            color: #b8cbe5;
+            margin-bottom: 28px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 200, 255, 0.12);
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            color: var(--cyan);
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            margin-bottom: 18px;
+            backdrop-filter: blur(4px);
+        }
+
+        .info-list li {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px dashed var(--border-dim);
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list li span:first-child {
+            color: var(--text-soft);
+        }
+
+        .info-list li span:last-child {
+            color: var(--cyan);
+            font-weight: 600;
+        }
+
+        .timeline {
+            border-left: 3px solid var(--cyan);
+            margin-left: 10px;
+        }
+
+        .timeline li {
+            position: relative;
+            padding: 0 0 32px 32px;
+        }
+
+        .timeline li:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline li::before {
+            content: "";
+            position: absolute;
+            left: -12px;
+            top: 5px;
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 4px solid var(--cyan);
+        }
+
+        .timeline h3 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .timeline p {
+            color: #9cb0cf;
+            font-size: 0.95rem;
+        }
+
+        .cta-box {
+            text-align: center;
+            padding: 44px 26px;
+        }
+
+        .cta-box h2 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .cta-box p {
+            color: #9cb0cf;
+            margin-bottom: 26px;
+        }
+
+        footer {
+            background: #060a14;
+            border-top: 1px solid #1a2340;
+            padding: 28px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #7b93b5;
+        }
+
+        footer strong {
+            display: block;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .footer-phones {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+            margin: 8px 0;
+        }
+
+        .footer-phones a {
+            color: var(--cyan);
+            font-weight: 600;
+        }
+
+        @media (max-width: 720px) {
+            .logo-text .brand {
+                font-size: 1.1rem;
+            }
+
+            .hr-split h1 {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-flex">
+            <a href="../index.html" class="logo-area">
+                <i class="fas fa-cube logo-symbol"></i>
+                <div class="logo-text">
+                    <span class="brand">UPDATE<span>.</span></span>
+                    <span class="sub">Мэргэжил сургалтын төв</span>
+                </div>
+            </a>
+
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-burger" aria-label="Цэс нээх"><i class="fas fa-bars"></i></label>
+
+            <nav class="nav-links">
+                <a href="../index.html">НҮҮР</a>
+                <a href="../index.html#about">БИДНИЙ ТУХАЙ</a>
+                <a href="../index.html#principles">ЗАРЧИМ</a>
+                <a href="../index.html#courses" class="active">СУРГАЛТУУД</a>
+                <a href="../index.html#travel">АЯЛАЛ</a>
+                <a href="../index.html#certificate">СЕРТИФИКАТ</a>
+                <a href="../index.html#partners">ТҮНШЛЭГЧИД</a>
+                <a href="../index.html#csr">НИЙГМИЙН ХАРИУЦЛАГА</a>
+                <a href="../index.html#dorm">ДОТУУР БАЙР</a>
+                <a href="../index.html#location">БАЙРШИЛ</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hr-hero">
+        <div class="container hr-split">
+            <div>
+                <div class="breadcrumb">
+                    <a href="../index.html">Нүүр</a> / <a href="sub3.html">Техник, үйлдвэрлэл</a> / Гагнуурчин
+                </div>
+                <span class="hero-badge"><i class="fas fa-fire" style="margin-right: 6px;"></i> ТЕХНИК, ҮЙЛДВЭРЛЭЛ</span>
+                <h1>Гагнуур<span class="highlight">чин</span></h1>
+                <p>Цахилгаан, хийн, аргон, хагас автомат гагнуур. Металл бүтэц, эд ангийг холбох, гагнах ур чадварыг мэргэжлийн түвшинд эзэмшинэ.</p>
+                <a href="tel:+97677005589" class="btn">Бүртгүүлэх</a>
+            </div>
+
+            <div class="card">
+                <ul class="info-list">
+                    <li><span>Хугацаа</span><span> 2 сар</span></li>
+                    <li><span>Хэлбэр</span><span>  танхим + дадлага</span></li>
+                    <li><span>Төлбөр</span><span>  450000₮</span></li>
+                    <li><span>Гэрчилгээ</span><span>  сертификат</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Сургалтын хөтөлбөр</h2>
+            <ul class="timeline">
+                <li>
+                    <h3>1. Гагнуурын аюулгүй ажиллагаа</h3>
+                    <p>Хамгаалах хэрэгсэл, ажлын байрны зохион байгуулалт, галын аюулгүй байдал.</p>
+                </li>
+                <li>
+                    <h3>2. Цахилгаан гагнуур</h3>
+                    <p>Электрод сонголт, гүйдлийн тохируулга, оёдол хийх техник.</p>
+                </li>
+                <li>
+                    <h3>3. Хийн гагнуур</h3>
+                    <p>Хийн баллон, шарагч, металл хайлуулах, холбох арга.</p>
+                </li>
+                <li>
+                    <h3>4. Хагас автомат ба аргон гагнуур</h3>
+                    <p>MIG/MAG, TIG арга, утас болон хий сонголт, нарийн металлын гагнуур.</p>
+                </li>
+                <li>
+                    <h3>5. Практик дадлага</h3>
+                    <p>Бодит эд анги дээр гагнах, чанарын шалгалт, гажиг засах.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="card">
+                <h2>Сургалтад бүртгүүлэх</h2>
+                <p>Нэмэлт мэдээллийг утсаар авна уу.</p>
+                <a href="tel:+97677005589" class="btn">+976 77005589</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <strong>UPDATE МЭРГЭЖИЛ СУРГАЛТЫН ТӨВ</strong>
+            <div class="footer-phones">
+                <a href="tel:+97677005589">Салбар 1: +976 77 005589</a>
+                <a href="tel:+97677755589">Салбар 2: +976 77 755589</a>
+            </div>
+            <p>© 2026 UPDATE Мэргэжил сургалтын төв. Бүх эрх хуулиар хамгаалагдсан.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

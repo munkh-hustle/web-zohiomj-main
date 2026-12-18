@@ -1,0 +1,6 @@
+[
+ {"id":1,"name":"Мохито","category":"Бартендер","price":12000,"minutes":5,"alcoholic":true,"added":"2026-09-01"},
+ {"id":2,"name":"Эспрессо","category":"Бариста","price":5000,"minutes":2,"alcoholic":false,"added":"2026-09-03"},
+ {"id":3,"name":"Латте","category":"Бариста","price":7500,"minutes":4,"alcoholic":false,"added":"2026-09-10"},
+ {"id":4,"name":"Маргарита","category":"Бартендер","price":14000,"minutes":6,"alcoholic":true,"added":"2026-10-02"}
+]

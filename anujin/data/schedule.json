@@ -1,0 +1,8 @@
+[
+ {"id":1,"program":0,"title":"Оффис хэрэглээ","shift":"day","days":"Да, Лх, Ба","time":"10:00–12:00","start":"2027-01-11","weeks":4,"seats":12,"taken":7,"branch":1},
+ {"id":2,"program":0,"title":"Оффис хэрэглээ","shift":"eve","days":"Мя, Пү","time":"18:30–20:30","start":"2027-01-12","weeks":6,"seats":12,"taken":12,"branch":2},
+ {"id":3,"program":1,"title":"Автокад","shift":"day","days":"Да, Лх, Ба","time":"14:00–16:00","start":"2027-01-18","weeks":8,"seats":10,"taken":4,"branch":1},
+ {"id":4,"program":2,"title":"Фотошоп","shift":"eve","days":"Да, Лх, Ба","time":"18:30–20:30","start":"2027-01-11","weeks":6,"seats":10,"taken":8,"branch":1},
+ {"id":5,"program":2,"title":"Фотошоп","shift":"day","days":"Мя, Пү","time":"10:00–12:30","start":"2027-02-02","weeks":6,"seats":10,"taken":2,"branch":2},
+ {"id":6,"program":3,"title":"Сошиал маркетинг","shift":"eve","days":"Мя, Пү","time":"19:00–21:00","start":"2027-01-19","weeks":4,"seats":12,"taken":5,"branch":2}
+]

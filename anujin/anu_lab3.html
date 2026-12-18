@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бүтээлч, үйлчилгээ | UPDATE Мэргэжил сургалтын төв</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/bd2.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-cube logo-symbol"></i>
+                <div class="logo-text">
+                    <span class="brand">UPDATE<span>.</span></span>
+                    <span class="sub">Мэргэжил сургалтын төв</span>
+                </div>
+            </a>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">НҮҮР</a>
+                <a href="../index.html" class="nav-link">БИДНИЙ ТУХАЙ</a>
+                <a href="../index.html#courses" class="nav-link active">СУРГАЛТУУД</a>
+                <a href="../index.html" class="nav-link">АЯЛАЛ</a>
+                <a href="../index.html" class="nav-link">СЕРТИФИКАТ</a>
+                <a href="../index.html" class="nav-link">ТҮНШЛЭГЧИД</a>
+                <a href="../index.html" class="nav-link">ДОТУУР БАЙР</a>
+                <a href="#contact" class="nav-link">БАЙРШИЛ</a>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="subnav" aria-label="Бүтээлч, үйлчилгээ чиглэлийн хуудсууд">
+        <div class="container">
+            <a href="anu_lab3.html" aria-current="page">Бүгд</a>
+            <a href="anu1.html">Гоо сайхан</a>
+            <a href="anu2.html">Оёдол эсгүүр</a>
+            <a href="anu3.html">Бармен</a>
+            <a href="anu4.html">Компьютер</a>
+            <a href="anu5.html">Засвар үйлчилгээ</a>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Нүүр</a> <i class="fas fa-chevron-right"></i>
+                <a href="../index.html#courses">Сургалтын төрөл</a> <i class="fas fa-chevron-right"></i>
+                <span>Бүтээлч, үйлчилгээ</span>
+            </div>
+
+            <div class="split">
+                <div class="split-text">
+                    <span class="badge"><i class="fas fa-layer-group" style="margin-right: 6px;"></i> 1-Р ЧИГЛЭЛ</span>
+                    <div class="hero-title">
+                        <div class="category-icon"><i class="fas fa-palette"></i></div>
+                        <h1><span class="highlight">БҮТЭЭЛЧ,</span> ҮЙЛЧИЛГЭЭ</h1>
+                    </div>
+                    <p class="hero-lead">Гоо сайхан, оёдол эсгүүр, бармен, компьютер, засвар үйлчилгээний 5 чиглэлээр
+                        практикт суурилсан сургалт явуулна.</p>
+                    <a href="#programs" class="btn btn-primary">Сургалтуудыг үзэх <i class="fas fa-arrow-down"></i></a>
+                </div>
+                <div class="split-media">
+                    <img class="hero-img" src="img/creative-hero.svg" width="480" height="320"
+                        alt="Бүтээлч, үйлчилгээний чиглэлийн зураг">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-alt" style="padding: 32px 0;">
+        <div class="container">
+            <div class="row cols-3">
+                <div class="stat"><b>5</b><span>сургалтын чиглэл</span></div>
+                <div class="stat"><b>19</b><span>мэргэжил, ангилал</span></div>
+                <div class="stat"><b>2</b><span>салбар</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="programs">
+        <div class="container">
+            <h2 class="section-title">СУРГАЛТЫН ЧИГЛЭЛҮҮД</h2>
+            <p class="section-subtitle">Өөрт тохирох мэргэжлээ сонгоод, сургалтад бүртгүүлэхийн тулд манай салбартай
+                холбогдоорой.</p>
+
+            <div class="finder" hidden>
+                <label for="courseSearch">Мэргэжил хайх</label>
+                <div class="finder-row">
+                    <input type="search" id="courseSearch" placeholder="Жишээ нь: үсчин, кофе, утас" autocomplete="off">
+                    <button type="button" class="btn btn-outline btn-sm" id="courseClear">Цэвэрлэх</button>
+                </div>
+                <p class="finder-status" id="courseStatus" aria-live="polite"></p>
+            </div>
+
+            <div class="row cols-2" id="programList">
+
+                <article class="program-card">
+                    <div class="program-head">
+                        <div class="category-icon"><i class="fas fa-spa"></i></div>
+                        <div><span class="num">01</span>
+                            <h3>Гоо сайхан</h3>
+                        </div>
+                    </div>
+                    <p>Гоо сайхны салбарын 8 төрлийн сургалт.</p>
+                    <ul class="course-list">
+                        <li><i class="fas fa-circle"></i><span>Үсчин</span></li>
+                        <li><i class="fas fa-circle"></i><span>Гоо засалч</span></li>
+                        <li><i class="fas fa-circle"></i><span>Бариа засалч</span></li>
+                        <li><i class="fas fa-circle"></i><span>Шивээс</span></li>
+                        <li><i class="fas fa-circle"></i><span>Вакс</span></li>
+                        <li><i class="fas fa-circle"></i><span>Нүүр будалт</span></li>
+                        <li><i class="fas fa-circle"></i><span>Маникюр, педикюр</span></li>
+                        <li><i class="fas fa-circle"></i><span>Гуаша, сормуус</span></li>
+                    </ul>
+                    <a href="anu1.html" class="btn btn-outline btn-sm">Дэлгэрэнгүй <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="program-card">
+                    <div class="program-head">
+                        <div class="category-icon"><i class="fas fa-cut"></i></div>
+                        <div><span class="num">02</span>
+                            <h3>Оёдол эсгүүр</h3>
+                        </div>
+                    </div>
+                    <p>Үндэсний болон дэлхийн оёдлын уламжлал.</p>
+                    <ul class="course-list">
+                        <li><i class="fas fa-circle"></i><span>Монгол оёдол, эсгүүр</span></li>
+                        <li><i class="fas fa-circle"></i><span>Европ оёдол, эсгүүр</span></li>
+                    </ul>
+                    <a href="anu2.html" class="btn btn-outline btn-sm">Дэлгэрэнгүй <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="program-card">
+                    <div class="program-head">
+                        <div class="category-icon"><i class="fas fa-cocktail"></i></div>
+                        <div><span class="num">03</span>
+                            <h3>Бармен</h3>
+                        </div>
+                    </div>
+                    <p>Зочин үйлчилгээний салбарын сургалт.</p>
+                    <ul class="course-list">
+                        <li><i class="fas fa-circle"></i><span>Бартендер</span></li>
+                        <li><i class="fas fa-circle"></i><span>Бариста</span></li>
+                    </ul>
+                    <a href="anu3.html" class="btn btn-outline btn-sm">Дэлгэрэнгүй <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="program-card">
+                    <div class="program-head">
+                        <div class="category-icon"><i class="fas fa-laptop-code"></i></div>
+                        <div><span class="num">04</span>
+                            <h3>Компьютерийн сургалт</h3>
+                        </div>
+                    </div>
+                    <p>Албан ажил болон дизайны хэрэглээний программууд.</p>
+                    <ul class="course-list">
+                        <li><i class="fas fa-circle"></i><span>Оффис хэрэглээ</span></li>
+                        <li><i class="fas fa-circle"></i><span>Автокад</span></li>
+                        <li><i class="fas fa-circle"></i><span>Фотошоп</span></li>
+                        <li><i class="fas fa-circle"></i><span>Сошиал маркетинг</span></li>
+                    </ul>
+                    <a href="anu4.html" class="btn btn-outline btn-sm">Дэлгэрэнгүй <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="program-card">
+                    <div class="program-head">
+                        <div class="category-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+                        <div><span class="num">05</span>
+                            <h3>Засвар үйлчилгээ</h3>
+                        </div>
+                    </div>
+                    <p>Өдөр тутмын хэрэгцээт техникийн засвар.</p>
+                    <ul class="course-list">
+                        <li><i class="fas fa-circle"></i><span>Компьютер засвар</span></li>
+                        <li><i class="fas fa-circle"></i><span>Гар утас засвар</span></li>
+                        <li><i class="fas fa-circle"></i><span>Авто засвар</span></li>
+                    </ul>
+                    <a href="anu5.html" class="btn btn-outline btn-sm">Дэлгэрэнгүй <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-alt" id="contact">
+        <div class="container">
+            <div class="cta-box">
+                <div class="cta-text">
+                    <h2>Сургалтад бүртгүүлэх</h2>
+                    <p>Салбартаа залгаж <strong>сургалтын хуваарь, бүртгэлийн</strong> мэдээллээ аваарай.</p>
+                </div>
+                <div class="cta-actions">
+                    <a href="tel:+97677005589" class="btn btn-primary"><i class="fas fa-phone"></i> Салбар 1</a>
+                    <a href="tel:+97677755589" class="btn btn-outline"><i class="fas fa-phone"></i> Салбар 2</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <strong>UPDATE МЭРГЭЖИЛ СУРГАЛТЫН ТӨВ</strong>
+            <p class="tagline">“ХҮССЭН МЭРГЭЖЛЭЭ ЭЗЭМШЭЭД ХҮРЭХ ИРЭЭДҮЙГЭЭ БҮТЭЭ.”</p>
+            <div class="phone-links">
+                <a href="tel:+97677005589">Салбар 1: +976 77 005589</a>
+                <a href="tel:+97677755589">Салбар 2: +976 77 755589</a>
+            </div>
+            <p>© 2026 UPDATE Мэргэжил сургалтын төв. Бүх эрх хуулиар хамгаалагдсан.</p>
+        </div>
+    </footer>
+
+    <script src="js/bd2.js" defer></script>
+</body>
+
+</html>

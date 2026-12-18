@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPDATE Мэргэжил сургалтын төв | Мэргэжлийн боловсрол</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #0a0f1f;
+            color: #eef4ff;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        :root {
+            --blue-deep: #0037ff;
+            --blue-bright: #1a6aff;
+            --cyan: #00c8ff;
+            --cyan-light: #7ee0ff;
+            --dark-bg: #0a0f1f;
+            --dark-card: #10172b;
+            --dark-card-soft: #1a2340;
+            --text-light: #eef4ff;
+            --text-muted: #9aaec9;
+            --border-glow: rgba(0, 200, 255, 0.25);
+        }
+
+        .section-title {
+            font-size: 2.1rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-align: center;
+            margin-bottom: 0.75rem;
+            color: #ffffff;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--cyan), var(--blue-deep));
+            margin: 14px auto 0;
+            border-radius: 4px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 760px;
+            margin: 0.75rem auto 2.5rem auto;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .navbar {
+            background: rgba(10, 15, 31, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 200, 255, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-symbol {
+            font-size: 1.8rem;
+            color: var(--cyan);
+            filter: drop-shadow(0 0 6px rgba(0, 200, 255, 0.5));
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-text .brand {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-text .brand span {
+            color: var(--cyan);
+        }
+
+        .logo-text .sub {
+            font-size: 0.55rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #cdddf5;
+            text-decoration: none;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 30px;
+            transition: all 0.2s;
+            white-space: nowrap;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffffff;
+            background: rgba(0, 200, 255, 0.1);
+        }
+
+        .nav-link.active {
+            color: var(--cyan);
+            background: rgba(0, 200, 255, 0.08);
+        }
+
+        .hero {
+            background: radial-gradient(circle at 80% 20%, rgba(0, 55, 255, 0.25), transparent 60%),
+                radial-gradient(circle at 10% 80%, rgba(0, 200, 255, 0.12), transparent 50%),
+                linear-gradient(145deg, #0a0f1f 0%, #0d1428 100%);
+            padding: 70px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .badge {
+            background: rgba(0, 200, 255, 0.12);
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            color: var(--cyan);
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            margin-bottom: 20px;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero h1 {
+            font-size: 2.9rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            max-width: 820px;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(90deg, var(--cyan), var(--blue-bright));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.18rem;
+            color: #b8cbe5;
+            margin-bottom: 38px;
+            max-width: 640px;
+        }
+
+        .glass-card {
+            background: rgba(18, 28, 50, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 200, 255, 0.18);
+            border-radius: 24px;
+            padding: 32px 40px;
+            max-width: 680px;
+            width: 100%;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .glass-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+
+        .glass-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 22px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            letter-spacing: 0.01em;
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, var(--blue-deep), #1a6aff);
+            color: #ffffff;
+            box-shadow: 0 8px 18px rgba(0, 55, 255, 0.35);
+            border: 1px solid rgba(0, 200, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(95deg, #1a6aff, var(--blue-deep));
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 55, 255, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--cyan);
+            color: var(--cyan);
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 200, 255, 0.1);
+            border-color: var(--cyan-light);
+            color: var(--cyan-light);
+        }
+
+        .btn-sm {
+            padding: 8px 18px;
+            font-size: 0.78rem;
+        }
+
+        .cert-banner-section {
+            padding: 40px 0;
+        }
+
+        .cert-card-banner {
+            background: linear-gradient(135deg, #0d1428 0%, #15203a 100%);
+            border: 1.5px solid rgba(0, 200, 255, 0.3);
+            border-radius: 24px;
+            padding: 32px 36px;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .cert-icon-wrapper {
+            font-size: 2.8rem;
+            color: var(--cyan);
+            background: rgba(0, 200, 255, 0.08);
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0, 200, 255, 0.2);
+            flex-shrink: 0;
+        }
+
+        .cert-text-wrapper h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .cert-text-wrapper p {
+            color: #b8cbe5;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .cert-text-wrapper strong {
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .section {
+            padding: 70px 0;
+        }
+
+        .bg-alt {
+            background: #0b1222;
+        }
+
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .card {
+            background: var(--dark-card);
+            border: 1px solid #1e2c48;
+            border-radius: 20px;
+            padding: 28px 22px;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 30px -12px rgba(0, 200, 255, 0.15);
+            background: #111b32;
+        }
+
+        .card-icon {
+            font-size: 2.4rem;
+            color: var(--cyan);
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+            letter-spacing: -0.01em;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .btn-sm-outline {
+            background: transparent;
+            border: 1px solid #2a3a5e;
+            color: var(--cyan);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-sm-outline:hover {
+            background: rgba(0, 200, 255, 0.1);
+            border-color: var(--cyan);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 20px;
+        }
+
+        .category-card {
+            background: linear-gradient(160deg, #111c33, #0d1529);
+            border-radius: 24px;
+            padding: 30px 24px;
+            border: 1px solid #1e2c48;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cyan), var(--blue-deep));
+            opacity: 0.7;
+        }
+
+        .category-card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-8px);
+            box-shadow: 0 24px 40px -18px rgba(0, 200, 255, 0.2);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            color: var(--cyan);
+            background: rgba(0, 200, 255, 0.08);
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0, 200, 255, 0.2);
+        }
+
+        .category-header h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+        }
+
+        .course-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex-grow: 1;
+            margin-bottom: 24px;
+        }
+
+        .course-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #cdddf5;
+            font-size: 0.94rem;
+            padding: 6px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+        }
+
+        .course-list li i {
+            color: var(--cyan);
+            font-size: 0.8rem;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+
+        .course-list li span {
+            flex: 1;
+        }
+
+        .category-card .btn {
+            align-self: flex-start;
+            margin-top: auto;
+        }
+
+        .feature-card {
+            background: var(--dark-card);
+            border: 1px solid #1e2c48;
+            border-radius: 20px;
+            padding: 28px 24px;
+            text-align: center;
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            font-size: 2.2rem;
+            color: var(--cyan);
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .demand-card {
+            background: rgba(18, 28, 50, 0.6);
+            backdrop-filter: blur(4px);
+            border: 1px solid #1e2c48;
+            border-radius: 20px;
+            padding: 28px 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .demand-card:hover {
+            border-color: var(--cyan);
+            background: rgba(0, 200, 255, 0.04);
+            transform: translateY(-6px);
+        }
+
+        .demand-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 200, 255, 0.08);
+            border: 1px solid rgba(0, 200, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            color: var(--cyan);
+            margin: 0 auto 18px;
+        }
+
+        .demand-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .demand-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .placeholder-card {
+            background: #0d1428;
+            border: 1px dashed #2a3a5e;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .placeholder-card:hover {
+            border-color: var(--cyan);
+        }
+
+        .placeholder-icon {
+            font-size: 2.2rem;
+            color: #3a5075;
+            margin-bottom: 14px;
+        }
+
+        .placeholder-card h3,
+        .placeholder-card p {
+            color: #6f86a8;
+        }
+
+        .dorm-card {
+            background: var(--dark-card);
+            border: 1px solid #1e2c48;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .dorm-img-placeholder {
+            height: 90px;
+            background: #0b1222;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: var(--cyan);
+            margin-bottom: 16px;
+            border: 1px solid #1e2c48;
+        }
+
+        .dorm-card h3 {
+            font-size: 1rem;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .location-card {
+            background: var(--dark-card);
+            border: 1px solid #1e2c48;
+            border-radius: 20px;
+            padding: 28px;
+            transition: all 0.3s;
+        }
+
+        .location-card:hover {
+            border-color: var(--cyan);
+        }
+
+        .location-card h3 {
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .location-card h3 i {
+            color: var(--cyan);
+            font-size: 1rem;
+        }
+
+        .location-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .location-card strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .phone-link {
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .phone-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #060a14;
+            padding: 48px 0 32px;
+            border-top: 1px solid #1a2340;
+            text-align: center;
+            color: #7b93b5;
+            font-size: 0.88rem;
+        }
+
+        footer strong {
+            color: #ffffff;
+            font-size: 1rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        footer .tagline {
+            color: var(--cyan);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            margin: 12px 0 18px;
+            font-size: 0.9rem;
+        }
+
+        footer .phone-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        footer .phone-links a {
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .custom-dialog {
+            margin: auto;
+            padding: 32px 36px;
+            border-radius: 24px;
+            border: 1px solid #2a3a5e;
+            background: #111c33;
+            color: #eef4ff;
+            max-width: 640px;
+            width: 90%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .custom-dialog::backdrop {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+        }
+
+        .custom-dialog h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+        }
+
+        .custom-dialog p,
+        .custom-dialog li {
+            color: #b8cbe5;
+            font-size: 0.98rem;
+            line-height: 1.7;
+        }
+
+        .custom-dialog ul {
+            padding-left: 20px;
+            margin: 16px 0;
+        }
+
+        .custom-dialog li {
+            margin-bottom: 8px;
+        }
+
+        .custom-dialog .btn {
+            margin-top: 16px;
+        }
+
+        @media (max-width: 1024px) {
+            .nav-menu {
+                gap: 4px;
+            }
+
+            .nav-link {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .nav-container {
+                justify-content: center;
+            }
+
+            .cert-card-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 28px 20px;
+            }
+
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .glass-card {
+                padding: 24px 18px;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-cube logo-symbol"></i>
+                <div class="logo-text">
+                    <span class="brand">UPDATE<span>.</span></span>
+                    <span class="sub">Мэргэжил сургалтын төв</span>
+                </div>
+            </a>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link active">НҮҮР</a>
+                <a href="index.html#about" class="nav-link">БИДНИЙ ТУХАЙ</a>
+                <a href="index.html#principles" class="nav-link">ЗАРЧИМ</a>
+                <a href="index.html#courses" class="nav-link">СУРГАЛТУУД</a>
+                <a href="index.html#travel" class="nav-link">АЯЛАЛ</a>
+                <a href="index.html#certificate" class="nav-link">СЕРТИФИКАТ</a>
+                <a href="index.html#partners" class="nav-link">ТҮНШЛЭГЧИД</a>
+                <a href="index.html#csr" class="nav-link">НИЙГМИЙН ХАРИУЦЛАГА</a>
+                <a href="index.html#dorm" class="nav-link">ДОТУУР БАЙР</a>
+                <a href="index.html#location" class="nav-link">БАЙРШИЛ</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <span class="badge"><i class="fas fa-certificate" style="margin-right: 6px;"></i> НОМ ДӨЛ ХХК-ийн
+                дэргэдэх</span>
+            <h1>UPDATE <span class="highlight">МЭРГЭЖИЛ</span><br>СУРГАЛТЫН ТӨВ</h1>
+            <p class="subtitle">Хүссэн мэргэжлээ эзэмшээд хүрэх ирээдүйгээ бүтээ.</p>
+
+            <div class="glass-card">
+                <h3>Үйл ажиллагааны чиглэл</h3>
+                <p>Мэргэжил олгох болон мэргэжил дээшлүүлэх сургалт</p>
+                <div class="hero-btns">
+                    <button class="btn btn-primary" onclick="document.getElementById('modal-goal').showModal()"><i
+                            class="fas fa-bullseye"></i> ЗОРИЛГО</button>
+                    <button class="btn btn-outline" onclick="document.getElementById('modal-target').showModal()"><i
+                            class="fas fa-list-check"></i> ЗОРИЛТ</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cert-banner-section">
+        <div class="container">
+            <div class="cert-card-banner">
+                <div class="cert-icon-wrapper">
+                    <i class="fas fa-award"></i>
+                </div>
+                <div class="cert-text-wrapper">
+                    <h2>МЭРГЭЖЛИЙН ҮНЭМЛЭХ, СЕРТИФИКАТ</h2>
+                    <p>Төгсөгчдөд Хөдөлмөр, Нийгмийн Хамгааллын Яамны зөвшөөрөлтэй, албан ёсны <strong>Мэргэжлийн
+                            үнэмлэх</strong> болон <strong>Чадамжийн сертификат</strong> олгогдоно.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-alt" id="about">
+        <div class="container">
+            <h2 class="section-title">БИДНИЙ ТУХАЙ</h2>
+            <div class="grid grid-4">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-eye"></i></div>
+                    <h3>Алсын хараа</h3>
+                    <p>Монголын мэргэжлийн боловсролын салбарт чанар, ур чадвараар тэргүүлэгч болох.</p>
+                    <button class="btn-sm-outline"
+                        onclick="document.getElementById('modal-vision').showModal()">Дэлгэрэнгүй</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Эрхэм зорилго</h3>
+                    <p>Практикт суурилсан чанартай сургалтаар чадварлаг ажилтнуудыг бэлтгэнэ.</p>
+                    <button class="btn-sm-outline"
+                        onclick="document.getElementById('modal-mission').showModal()">Дэлгэрэнгүй</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-scroll"></i></div>
+                    <h3>Бодлого</h3>
+                    <p>Суралцагчийн хүсэлт, хэрэгцээг хүндэтгэн зах зээлийн эрэлтэд нийцсэн сургалт явуулах.</p>
+                    <button class="btn-sm-outline"
+                        onclick="document.getElementById('modal-policy').showModal()">Дэлгэрэнгүй</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-gem"></i></div>
+                    <h3>Үнэт зүйл</h3>
+                    <p>Чанар, Мэргэжлийн ур чадвар, Хариуцлага, Хөгжил, Хүндлэл, Үр дүн.</p>
+                    <button class="btn-sm-outline"
+                        onclick="document.getElementById('modal-values').showModal()">Дэлгэрэнгүй</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="principles">
+        <div class="container">
+            <h2 class="section-title">СУРГАЛТЫН ЗАРЧИМ</h2>
+            <div class="grid grid-3" style="margin-top: 30px;">
+                <div class="feature-card">
+                    <i class="fas fa-tools feature-icon"></i>
+                    <h3>Практикт суурилсан сургалт</h3>
+                    <p>Онолыг бодит дадлагатай хослуулан ажиллах чадварыг эзэмшүүлнэ.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-user-check feature-icon"></i>
+                    <h3>Мэргэжлийн ур чадвар</h3>
+                    <p>Ажил олгогчдын хүлээлтэд нийцсэн боловсон хүчин бэлтгэнэ.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-award feature-icon"></i>
+                    <h3>Чанартай боловсрол</h3>
+                    <p>Сургалтын чанарыг олон улсын стандартад нийцүүлэн тасралтгүй сайжруулна.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-alt">
+        <div class="container">
+            <h2 class="section-title">ХӨДӨЛМӨРИЙН ЗАХ ЗЭЭЛИЙН ЭРЭЛТЭД ТУЛГУУРЛАСАН МЭРГЭЖЛҮҮД</h2>
+            <p class="section-subtitle">Хөдөлмөрийн зах зээлийн хэрэгцээ, ажил олгогчдын шаардлага, ирээдүйн ажлын
+                байрны чиг хандлагад нийцүүлэн мэргэжил эзэмших боломж.</p>
+
+            <div class="grid grid-4" style="margin-top: 30px;">
+                <div class="demand-card">
+                    <div class="demand-icon"><i class="fas fa-spa"></i></div>
+                    <h3>ГОО САЙХАН</h3>
+                    <p>Үсчин • Гоо засалч • Маникюр • Сормуус</p>
+                </div>
+                <div class="demand-card">
+                    <div class="demand-icon"><i class="fas fa-truck-monster"></i></div>
+                    <h3>УУЛ УУРХАЙ, ЭРЧИМ ХҮЧ</h3>
+                    <p>Хүнд машин механизмын операторч • Засварчин</p>
+                </div>
+                <div class="demand-card">
+                    <div class="demand-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>ХАБЭА</h3>
+                    <p>Асуудал хариуцсан ажилтан • Ажилчдын сургалт</p>
+                </div>
+                <div class="demand-card">
+                    <div class="demand-icon"><i class="fas fa-fire"></i></div>
+                    <h3>ГАГНУУР</h3>
+                    <p>Цахилгаан • Хийн • Аргон • Хагас автомат</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="courses">
+        <div class="container">
+            <h2 class="section-title">СУРГАЛТЫН ТӨРӨЛ</h2>
+            <p class="section-subtitle">15 мэргэжлийн сургалтыг 3 үндсэн чиглэлээр санал болгож байна.</p>
+
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon"><i class="fas fa-palette"></i></div>
+                        <h3>БҮТЭЭЛЧ, ҮЙЛЧИЛГЭЭ</h3>
+                    </div>
+                    <ul class="course-list">
+                        <li><i class="fas fa-circle"></i> <span>1. Гоо сайхан <br><small
+                                    style="color: #6f86a8; font-size: 0.8rem;">Үсчин, гоо засалч, маникюр,
+                                    сормуус</small></span></li>
+                        <li><i class="fas fa-circle"></i> <span>2. Оёдол эсгүүр <br><small
+                                    style="color: #6f86a8; font-size: 0.8rem;">Монгол болон Европ оёдол</small></span>
+                        </li>
+                        <li><i class="fas fa-circle"></i> <span>3. Бармен <br><small
+                                    style="color: #6f86a8; font-size: 0.8rem;">Бартендер, бариста</small></span></li>
+                        <li><i class="fas fa-circle"></i> <span>4. Компьютерийн сургалт <br><small
+                                    style="color: #6f86a8; font-size: 0.8rem;">Оффис, Автокад, Фотошоп, Сошиал
+                                    маркетинг</small></span></li>
+                        <li><i class="fas fa-circle"></i> <span>5. Засвар үйлчилгээ <br><small
+                                    style="color: #6f86a8; font-size: 0.8rem;">Компьютер, гар утас, авто
+                                    засвар</small></span></li>
+                    </ul>
+                    <a class="btn btn-primary btn-sm" href="anujin/anu_lab3.html">Дэлгэрэнгүй <i
+                            class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon"><i class="fas fa-gears"></i></div>
+                        <h3>ТЕХНИК, ҮЙЛДВЭРЛЭЛ</h3>
+                    </div>
+                    <ul class="course-list">
+                        <li><i class="fas fa-circle"></i> <span>6. Уул уурхайн эрчим хүч <br><small
+                                    style="color: #6f86a8; font-size: 0.8rem;">Хүнд машин механизм,
+                                    засварчин</small></span></li>
+                        <li><i class="fas fa-circle"></i> <span>7. Гагнуурчин <br><small
+                                    style="color: #6f86a8; font-size: 0.8rem;">Цахилгаан, хийн, аргон, хагас
+                                    автомат</small></span></li>
+                        <li><i class="fas fa-circle"></i> <span>8. Авто жолоо <br><small
+                                    style="color: #6f86a8; font-size: 0.8rem;">A, B, M ангилал</small></span></li>
+                        <li><i class="fas fa-circle"></i> <span>9. ХАБЭА <br><small
+                                    style="color: #6f86a8; font-size: 0.8rem;">Асуудал хариуцсан ажилтан,
+                                    сургалт</small></span></li>
+                        <li><i class="fas fa-circle"></i> <span>10. Нярав / НББ <br><small
+                                    style="color: #6f86a8; font-size: 0.8rem;">Хангамж, нягтлан бодох бүртгэл, худалдагч
+                                    касс</small></span></li>
+                    </ul>
+                    <a class="btn btn-primary btn-sm" href="munkherdene/sub3.html">Дэлгэрэнгүй <i
+                            class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>БИЗНЕС, БУСАД</h3>
+                    </div>
+                    <ul class="course-list">
+                        <li><i class="fas fa-circle"></i> <span>11. Хүний нөөц <br><small
+                                    style="color: #6f86a8; font-size: 0.8rem;">HR мэргэжилтэн, сургалт</small></span>
+                        </li>
+                        <li><i class="fas fa-circle"></i> <span>12. Архив албан хэрэг хөтлөлт <br><small
+                                    style="color: #6f86a8; font-size: 0.8rem;">Бичиг хэрэг, архив</small></span></li>
+                        <li><i class="fas fa-circle"></i> <span>13. Сошиал маркетинг <br><small
+                                    style="color: #6f86a8; font-size: 0.8rem;">Дижитал маркетинг, контент</small></span>
+                        </li>
+                        <li><i class="fas fa-circle"></i> <span>14. Аяллын хөтөлбөртэй сургалт <br><small
+                                    style="color: #6f86a8; font-size: 0.8rem;">Сургалт + аялал</small></span></li>
+                        <li><i class="fas fa-circle"></i> <span>15. Бизнес эрхлэлт <br><small
+                                    style="color: #6f86a8; font-size: 0.8rem;">Жижиг бизнес, стартап</small></span></li>
+                    </ul>
+                    <a class="btn btn-primary btn-sm" href="qq/q.html">Дэлгэрэнгүй <i
+                            class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-alt" id="travel">
+        <div class="container text-center">
+            <h2 class="section-title">АЯЛЛЫН ХӨТӨЛБӨРТЭЙ СУРГАЛТ</h2>
+            <div class="glass-card" style="max-width: 760px; margin: 30px auto 0;">
+                <i class="fas fa-plane-departure"
+                    style="font-size: 2.8rem; color: var(--cyan); margin-bottom: 16px;"></i>
+                <h3>Сурангаа аялах боломж</h3>
+                <p>Мэргэжлийн ур чадвар эзэмшихээс гадна тусгайлан бэлтгэсэн аяллын хөтөлбөрт хамрагдах боломжтой.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="partners">
+        <div class="container">
+            <h2 class="section-title">ТҮНШЛЭГЧ БАЙГУУЛЛАГУУД</h2>
+            <p class="section-subtitle">Бидэнтэй хамтран ажилладаг болон дадлагажуулагч байгууллагууд.</p>
+            <div class="grid grid-4">
+                <div class="placeholder-card"><i class="fas fa-building placeholder-icon"></i>
+                    <p>Түншлэгч байгууллага 1</p>
+                </div>
+                <div class="placeholder-card"><i class="fas fa-building placeholder-icon"></i>
+                    <p>Түншлэгч байгууллага 2</p>
+                </div>
+                <div class="placeholder-card"><i class="fas fa-building placeholder-icon"></i>
+                    <p>Түншлэгч байгууллага 3</p>
+                </div>
+                <div class="placeholder-card"><i class="fas fa-building placeholder-icon"></i>
+                    <p>Түншлэгч байгууллага 4</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-alt" id="csr">
+        <div class="container">
+            <h2 class="section-title">НИЙГМИЙН ХАРИУЦЛАГА</h2>
+            <p class="section-subtitle">UPDATE Мэргэжил сургалтын төвөөс хэрэгжүүлж буй нийгэмд чиглэсэн төсөл
+                хөтөлбөрүүд.</p>
+            <div class="grid grid-3">
+                <div class="placeholder-card"><i class="fas fa-hands-helping placeholder-icon"></i>
+                    <h3>Төсөл хөтөлбөр 1</h3>
+                    <p>Мэдээлэл шинэчлэгдэж байна...</p>
+                </div>
+                <div class="placeholder-card"><i class="fas fa-hand-holding-heart placeholder-icon"></i>
+                    <h3>Төсөл хөтөлбөр 2</h3>
+                    <p>Мэдээлэл шинэчлэгдэж байна...</p>
+                </div>
+                <div class="placeholder-card"><i class="fas fa-seedling placeholder-icon"></i>
+                    <h3>Төсөл хөтөлбөр 3</h3>
+                    <p>Мэдээлэл шинэчлэгдэж байна...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="dorm">
+        <div class="container">
+            <h2 class="section-title">ДОТУУР БАЙР</h2>
+            <div class="grid grid-3" style="margin-top: 30px;">
+                <div class="dorm-card">
+                    <div class="dorm-img-placeholder"><i class="fas fa-mars"></i></div>
+                    <h3>Эрэгтэй өрөө</h3>
+                </div>
+                <div class="dorm-card">
+                    <div class="dorm-img-placeholder"><i class="fas fa-venus"></i></div>
+                    <h3>Эмэгтэй өрөө</h3>
+                </div>
+                <div class="dorm-card">
+                    <div class="dorm-img-placeholder"><i class="fas fa-utensils"></i></div>
+                    <h3>Гал тогоо</h3>
+                </div>
+                <div class="dorm-card">
+                    <div class="dorm-img-placeholder"><i class="fas fa-bath"></i></div>
+                    <h3>Угаалгын өрөө</h3>
+                </div>
+                <div class="dorm-card">
+                    <div class="dorm-img-placeholder"><i class="fas fa-couch"></i></div>
+                    <h3>Дундын өрөө</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-alt" id="location">
+        <div class="container">
+            <h2 class="section-title">САЛБАРЫН БАЙРШИЛ</h2>
+            <div class="grid grid-2" style="margin-top: 30px;">
+                <div class="location-card">
+                    <h3><i class="fas fa-location-dot"></i> САЛБАР 1</h3>
+                    <p><strong>Байршил:</strong> Баянгол дүүрэг, 18 хороо, 3, 4-р хороолол, Элбэг их дэлгүүрийн зүүн
+                        талд, Хаан банкны байрны 4–6 давхар.</p>
+                    <p><strong>Утас:</strong> <a href="tel:+97677005589" class="phone-link">+976 77 005589</a></p>
+                    <p><strong>Ажлын цаг:</strong> Даваа – Баасан: 09:00 – 18:00 | Бямба: 10:00 – 16:00 | Ням: Амарна.
+                    </p>
+                </div>
+                <div class="location-card">
+                    <h3><i class="fas fa-location-dot"></i> САЛБАР 2</h3>
+                    <p><strong>Байршил:</strong> Сүхбаатар дүүрэг, 8 хороо, Сонор плаза оффис үйлчилгээний төв, 5
+                        давхар, 503 тоот.</p>
+                    <p><strong>Утас:</strong> <a href="tel:+97677755589" class="phone-link">+976 77 755589</a></p>
+                    <p><strong>Ажлын цаг:</strong> Даваа – Баасан: 09:00 – 18:00 | Бямба-Ням: Амарна.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <strong>UPDATE МЭРГЭЖИЛ СУРГАЛТЫН ТӨВ</strong>
+            <p class="tagline">“ХҮССЭН МЭРГЭЖЛЭЭ ЭЗЭМШЭЭД ХҮРЭХ ИРЭЭДҮЙГЭЭ БҮТЭЭ.”</p>
+            <div class="phone-links">
+                <a href="tel:+97677005589">Салбар 1: +976 77 005589</a>
+                <a href="tel:+97677755589">Салбар 2: +976 77 755589</a>
+            </div>
+            <p>© 2026 UPDATE Мэргэжил сургалтын төв. Бүх эрх хуулиар хамгаалагдсан.</p>
+        </div>
+    </footer>
+
+    <dialog id="modal-goal" class="custom-dialog">
+        <h2><i class="fas fa-bullseye" style="color: var(--cyan); margin-right: 12px;"></i>ЗОРИЛГО</h2>
+        <p>Мэргэжил эзэмшихийг хүсэгч хэн бүхэнд практикт суурилсан чанартай сургалтаар чадамж эзэмшүүлж, ажил олгогчдын
+            хүлээлтэд нийцсэн чадварлаг ажилтныг бэлтгэн гаргах.</p>
+        <button class="btn btn-primary" onclick="this.closest('dialog').close()">Хаах</button>
+    </dialog>
+
+    <dialog id="modal-target" class="custom-dialog">
+        <h2><i class="fas fa-list-check" style="color: var(--cyan); margin-right: 12px;"></i>ЗОРИЛТ</h2>
+        <ul>
+            <li>Сургалтын чанарыг тасралтгүй сайжруулах</li>
+            <li>Онол, практикийг хослуулсан сургалтыг хөгжүүлэх</li>
+            <li>Цаг үе, өөрчлөлтийг мэдэрч онол, практикийн шинэчлэлийг сургалтын агуулгад нэвтрүүлэх</li>
+            <li>Мэргэжлийн ур чадвартай багш, хамт олныг бий болгох, тогтвортой ажиллуулах</li>
+            <li>Байгууллагаараа хамтдаа хөгжих, багаар ажиллах, бүтээмжээ нэмэгдүүлэх</li>
+            <li>Сургах арга зүйг сайжруулах, суралцагч бүрийн онцлогийг мэдэрч ажиллах</li>
+            <li>Хөдөлмөрийн зах зээлийн эрэлтэд нийцсэн мэргэжлээр чадварлаг ажилтан бэлтгэх</li>
+            <li>Төгсөгчдийг хувиараа хөдөлмөр эрхлэх, ажил олоход нь зөвлөгөө, чиглүүлэг өгөх</li>
+            <li>Олон улсын стандарт, шаардлагад нийцсэн онол, ур чадварыг сургалтын хөтөлбөрт нэвтрүүлэх</li>
+        </ul>
+        <button class="btn btn-primary" onclick="this.closest('dialog').close()">Хаах</button>
+    </dialog>
+
+    <dialog id="modal-vision" class="custom-dialog">
+        <h2><i class="fas fa-eye" style="color: var(--cyan); margin-right: 12px;"></i>Алсын хараа</h2>
+        <p>Монголын мэргэжлийн боловсролын салбарт чанар, ур чадвар, шинэчлэлээр тэргүүлж, олон улсад хүлээн
+            зөвшөөрөгдөх сургалтын орчныг бүрдүүлэгч жишиг төв болох.</p>
+        <button class="btn btn-primary" onclick="this.closest('dialog').close()">Хаах</button>
+    </dialog>
+
+    <dialog id="modal-mission" class="custom-dialog">
+        <h2><i class="fas fa-bullseye" style="color: var(--cyan); margin-right: 12px;"></i>Эрхэм зорилго</h2>
+        <p>Практикт суурилсан чанартай сургалтаар мэргэжлийн өндөр ур чадварыг эзэмшүүлж, өрсөлдөх чадамжтай чадварлаг
+            ажилтныг бэлтгэнэ.</p>
+        <button class="btn btn-primary" onclick="this.closest('dialog').close()">Хаах</button>
+    </dialog>
+
+    <dialog id="modal-policy" class="custom-dialog">
+        <h2><i class="fas fa-scroll" style="color: var(--cyan); margin-right: 12px;"></i>Бодлого</h2>
+        <p>Суралцагчийн хүсэлт, хэрэгцээг хүндэтгэн үзэж, чанартай сургалтыг мэргэжлийн түвшинд явуулж, төгсөгчдийг
+            ажиллах, бизнес эрхлэх бодит чадвартай болгох.</p>
+        <button class="btn btn-primary" onclick="this.closest('dialog').close()">Хаах</button>
+    </dialog>
+
+    <dialog id="modal-values" class="custom-dialog">
+        <h2><i class="fas fa-gem" style="color: var(--cyan); margin-right: 12px;"></i>Үнэт зүйл</h2>
+        <p>Чанар, Мэргэжлийн ур чадвар, Хариуцлага, Хөгжил, Хүндэлэл, Үр дүн.</p>
+        <button class="btn btn-primary" onclick="this.closest('dialog').close()">Хаах</button>
+    </dialog>
+
+    <dialog id="course-cat1" class="custom-dialog">
+        <h2><i class="fas fa-palette" style="color: var(--cyan); margin-right: 12px;"></i>БҮТЭЭЛЧ, ҮЙЛЧИЛГЭЭ</h2>
+        <ul>
+            <li><strong>1. Гоо сайхан</strong> – Үсчин, гоо засалч, бариа засалч, шивээс, вакс, нүүр будалт, маникюр,
+                педикюр, гуаша, сормуус</li>
+            <li><strong>2. Оёдол эсгүүр</strong> – Монгол оёдол/эсгүүр, Европ оёдол/эсгүүр</li>
+            <li><strong>3. Бармен</strong> – Бартендер, Бариста сургалт</li>
+            <li><strong>4. Компьютерийн сургалт</strong> – Оффис хэрэглээ, Автокад, Фотошоп, Сошиал маркетинг</li>
+            <li><strong>5. Засвар үйлчилгээ</strong> – Компьютер засвар, Гар утас засвар, Авто засвар</li>
+        </ul>
+        <a class="btn btn-primary btn-sm" href="anujin/anu_lab3.html">Дэлгэрэнгүй <i class="fas fa-arrow-right"></i></a>
+    </dialog>
+
+    <dialog id="course-cat2" class="custom-dialog">
+        <h2><i class="fas fa-gears" style="color: var(--cyan); margin-right: 12px;"></i>ТЕХНИК, ҮЙЛДВЭРЛЭЛ</h2>
+        <ul>
+            <li><strong>6. Уул уурхайн эрчим хүч</strong> – Хүнд машин механизмын операторч, засварчин, автын цахилгаан
+            </li>
+            <li><strong>7. Гагнуурчин</strong> – Цахилгаан гагнуур, Хийн гагнуур, Хагас автомат гагнуур, Аргон гагнуур
+            </li>
+            <li><strong>8. Авто жолоо</strong> – A ангилал, B ангилал, M ангилал</li>
+            <li><strong>9. ХАБЭА</strong> – Асуудал хариуцсан ажилтан, Нийт ажилчдын сургалт, Ажил олгогч эздийн сургалт
+            </li>
+            <li><strong>10. Нярав / НББ</strong> – Хангамжийн нярав, Нягтлан бодох бүртгэл, Худалдагч касс, Хүний нөөц,
+                Архив албан хэрэг хөтлөлт</li>
+        </ul>
+        <button class="btn btn-primary" onclick="this.closest('dialog').close()">Хаах</button>
+    </dialog>
+
+    <dialog id="course-cat3" class="custom-dialog">
+        <h2><i class="fas fa-chart-line" style="color: var(--cyan); margin-right: 12px;"></i>БИЗНЕС, БУСАД</h2>
+        <ul>
+            <li><strong>11. Хүний нөөц</strong> – HR мэргэжилтэн, сургалт</li>
+            <li><strong>12. Архив албан хэрэг хөтлөлт</strong> – Бичиг хэрэг, архив</li>
+            <li><strong>13. Сошиал маркетинг</strong> – Дижитал маркетинг, контент</li>
+            <li><strong>14. Аяллын хөтөлбөртэй сургалт</strong> – Сургалт + аялал</li>
+            <li><strong>15. Бизнес эрхлэлт</strong> – Жижиг бизнес, стартап</li>
+        </ul>
+        <button class="btn btn-primary" onclick="this.closest('dialog').close()">Хаах</button>
+    </dialog>
+
+</body>
+
+</html>
